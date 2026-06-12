@@ -19,6 +19,7 @@ COLUMNS = [
     "prompt_version",
     "search_section_hash",
     "suite_hash",
+    "max_uses",
     "timestamp",
     "e2e_acc",
     "rq1_recall",

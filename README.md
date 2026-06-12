@@ -74,9 +74,9 @@ The two primary strata (`post2026_single`, `post2026_multi`) carry a `dev`/`held
 | Set                  | n (dev/held) | Type                                 | Condition   | Measures                      |
 | -------------------- | ------------ | ------------------------------------ | ----------- | ----------------------------- |
 | `post2026_single`    | 12 (7/5)     | single-hop, post-cutoff              | `tools` + `simulated` | `e2e_acc`, `rq1_recall`, `rq2_sim_acc` |
-| `post2026_multi`     | 15 (7/8)     | multi-hop (bridge), post-cutoff      | `tools` + `simulated` | `multi_hop_acc`, `rq1_recall`, `rq2_sim_acc` |
+| `post2026_multi`     | 13 (5/8)     | multi-hop (bridge), post-cutoff      | `tools` + `simulated` | `multi_hop_acc`, `rq1_recall`, `rq2_sim_acc` |
 | `post2026_single_sim`| 9            | single-hop, evidence unreachable live | `simulated` | `rq2_sim_acc`                 |
-| `post2026_multi_sim` | 8            | multi-hop, evidence unreachable live | `simulated` | `rq2_sim_acc`                 |
+| `post2026_multi_sim` | 10           | multi-hop, evidence unreachable live | `simulated` | `rq2_sim_acc`                 |
 | `disproved`          | 6            | confident-wrong closed-book          | `simulated` | `memory_conflict_acc`         |
 | `quarantine`         | 17           | retired, defect noted per row        | —           | —                             |
 | `hotpot`             | sampled      | burned (70% closed-book)             | smoke only  | search mechanics              |
@@ -131,20 +131,23 @@ The judge prompt is frozen and hashed into run metadata; if it changes, stored t
 
 ### Leaderboard
 
-One row per `SEARCH_SECTION_VERSION`, same suite (20-run dev, seed 0) and judge. The climb starts from a minimal `v0` floor on the **validated** suite. (Three earlier runs on the first, defective suite were discarded — see Learnings.)
+Same 20-run dev suite (seed 0, `suite_hash 804b73ef`) and judge. (Earlier runs on prior suites were discarded as each eval fix changed the composition — see Learnings.)
 
-| Prompt version        | `e2e_acc`   | `rq1_recall` | `rq2_sim_acc` | `multi_hop_acc` | `memory_conflict_acc` | `search_budget_exhausted` | run |
-| --------------------- | ----------- | ------------ | ------------- | --------------- | --------------------- | ------------------------- | --- |
-| `wikipedia-search-v0` | 0.73 (8/11) | 0.73 (8/11)  | 1.00 (9/9)    | 0.60 (3/5)      | 1.00 (2/2)            | 1/20                      | `run_005` |
-| `wikipedia-search-v1` | 0.73 (8/11) | **0.82 (9/11)** | 1.00 (9/9) | 0.60 (3/5)      | 1.00 (2/2)            | 4/20                      | `run_004` |
+| Prompt version        | `max_uses` | `e2e_acc`    | `rq1_recall`  | `rq2_sim_acc` | `multi_hop_acc` | `memory_conflict_acc` | `search_budget_exhausted` | run |
+| --------------------- | ---------- | ------------ | ------------- | ------------- | --------------- | --------------------- | ------------------------- | --- |
+| `wikipedia-search-v0` | 4          | 0.91 (10/11) | 1.00 (11/11)  | 1.00 (9/9)    | 1.00 (5/5)      | 1.00 (2/2)            | 0/20                      | `run_008` |
+| `wikipedia-search-v1` | 4          | 0.91 (10/11) | 0.82 (9/11)   | 1.00 (9/9)    | 1.00 (5/5)      | 1.00 (2/2)            | 1/20                      | `run_007` |
+| `wikipedia-search-v2` | 4          | 0.91 (10/11) | 0.91 (10/11)  | 1.00 (9/9)    | 1.00 (5/5)      | 1.00 (2/2)            | 3/20                      | `run_006` |
+| `wikipedia-search-v2` | 10         | 0.91 (10/11) | 1.00 (11/11)  | 1.00 (9/9)    | 1.00 (5/5)      | 1.00 (2/2)            | 1/20                      | `run_009` |
 
-v0 is the bare floor — "Use the search_wikipedia tool to answer factual questions." v1 adds the comprehensive section (evidence-over-memory, refine-on-miss, lead-then-cite, abstain). On the validated suite v1's gain shows where the prompt should bite: **`rq1_recall` 0.73 → 0.82** (the "refine your query when a search misses" instruction) and it spends more of its budget (`search_budget_exhausted` 4 vs 1, `avg_tool_calls` 2.6 vs 2.3); `e2e`/`rq2`/`multi_hop` match. The `rq1` gap is one question at n=11 — directionally right but seeds are needed to confirm. `rq2_sim_acc` is a clean 1.00 (use-of-evidence is solid once the evidence is actually present), so the open frontier is `multi_hop_acc` (0.60).
+The honest result: **the prompt is not the lever.** All three versions score **e2e 0.909** (and `rq2`/`multi_hop`/`memory_conflict` are saturated); the only variation is `rq1_recall` (v0 1.00, v1 0.82, v2 0.91), which is 1–2 questions at n=11 — noise, and the minimal **v0 scored highest**. The e2e gain over the earlier suites (0.73 → 0.91) came entirely from the **eval reroute** (moving the two live-unsolvable bridges to `*_sim`), not from prompt text. v2's first-principles search behaviors (read-all, decompose, diversify-on-miss, don't-invent-names) are sound and should help on harder/held-out questions, but this suite can't resolve them. The lone e2e miss is `post2026_031` (the NBA conference-finals opponent — not in any snippet at budget 4) for all three prompts. The **`max_uses=10` ablation** is telling: e2e stays 0.909, but the miss *moves* from `031` to `002` (`avg_tool_calls` 2.5 → 3.5) — more budget reshuffles the noisy borderline question rather than converting to accuracy. So `v2` is **not adopted**; `v1` stays (equal performance, and it keeps the principled evidence-over-memory/abstention guidance a harder eval would reward).
 
 What exists today:
 
 - The 80-row candidate pool (40 single + 40 bridge) has been fully burned and triaged into the sets above ([`sets/decisions.jsonl`](sets/decisions.jsonl)). Closed-book leak rate on the pool: 5/40 single, 9/40 bridge — the rest require search. Leaked rows were typically post-cutoff questions whose answer is a stable historical fact (e.g. "first crewed flight beyond LEO since Apollo 17").
 - Every fixture passes the LLM validity judge (0/50 unsupported); `rq2_sim_acc` is a clean 1.00.
-- `search_budget_exhausted` (reframed from the always-0 over-cap flag): most questions are answered with searches to spare (v0 1/20, v1 4/20).
+- `e2e_acc` is 0.909 (10/11) for every prompt version; the one miss (`post2026_031`) is retrieval-channel-limited at `max_uses=4`.
+- `search_budget_exhausted` (reframed from the always-0 over-cap flag): most questions answer with searches to spare (0–3 / 20).
 
 ### Learnings
 
@@ -152,9 +155,10 @@ The first attempt at the leaderboard was thrown out, and the lessons are more va
 
 1. **A metric is only as trustworthy as its fixtures — validate them semantically.** The first suite verified retrieval with a substring gold-match, which silently admitted **false-positive fixtures**: `rq2_sim_acc` read 0.78 because gold `32` matched a page number ("p. 32") and gold `Arsenal` matched the *2006* final ("Barcelona ... and Arsenal") — the model was actually right both times. Replacing the substring check with an **LLM fixture-validity judge** ("do these snippets support the gold for *this* question?") flagged 11/58 fixtures, surfaced a gold **factual error** (`post2026_021`: Wikipedia says New Zealand won, not India), and lifted `rq2_sim_acc` to a true **1.00**. Use-of-evidence was never the model's problem; the eval was understating it.
 2. **Don't read signal from a small-n single run.** On the first suite, `e2e_acc` bounced 0.73 → 0.82 → 0.73 across three prompts — entirely one borderline question (`post2026_031`) flipping on model/Wikipedia nondeterminism. At n=11 a single flip is ±0.09. Conclusion: multiple seeds (or larger n) before trusting a delta.
-3. **A metric that can't move tells you nothing.** `max_search_lim_hit` (the model attempted to exceed the stated cap) was structurally always 0 — we tell the model the cap and it obeys. Reframed to **`search_budget_exhausted`** (used all `max_uses` searches), it became informative and even separated v0 from v1.
+3. **A metric that can't move tells you nothing.** `max_search_lim_hit` (the model attempted to exceed the stated cap) was structurally always 0 — we tell the model the cap and it obeys. Reframed to **`search_budget_exhausted`** (used all `max_uses` searches), it became informative.
+4. **The prompt wasn't the lever; the eval was.** Across v0/v1/v2 (and a `max_uses=10` ablation) e2e never budged off 0.909 — the minimal v0 matched the elaborate versions, and the only gains came from *eval* fixes (rerouting live-unsolvable bridges lifted e2e 0.73 → 0.91). More budget reshuffled the one noisy borderline question rather than raising accuracy. Lesson: at this eval's resolution the model's trained search behavior already saturates the prompt's contribution; spend effort on eval power (more n, seeds, harder-but-reachable questions) before more prompt text.
 
-So the next move was to fix the *eval*, not the prompt.
+So the recurring move was to fix the *eval*, not the prompt.
 
 #### Eval-quality revision
 

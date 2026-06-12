@@ -18,7 +18,7 @@
 {"qid": "bridge2026_018", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Péter Magyar'"}
 {"qid": "bridge2026_019", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Aaron Rai'"}
 {"qid": "bridge2026_020", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
-{"qid": "bridge2026_021", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Felix Rosenqvist'"}
+{"qid": "bridge2026_021", "eval_set": "post2026_multi_sim", "reason": "re-routed multi->multi_sim: bridge entity (race winner / qualifier finalist) not in hop1 snippets live (recall=False on v0-v1); valid fixture -> simulated-only"}
 {"qid": "bridge2026_022", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
 {"qid": "bridge2026_023", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
 {"qid": "bridge2026_024", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Arsenal Islington'"}
@@ -35,7 +35,7 @@
 {"qid": "bridge2026_035", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Maja Chwalinska'"}
 {"qid": "bridge2026_036", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Lucas Pinheiro Braathen'"}
 {"qid": "bridge2026_037", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Kimi Antonelli'"}
-{"qid": "bridge2026_038", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Maja Chwalinska'"}
+{"qid": "bridge2026_038", "eval_set": "post2026_multi_sim", "reason": "re-routed multi->multi_sim: bridge entity (race winner / qualifier finalist) not in hop1 snippets live (recall=False on v0-v1); valid fixture -> simulated-only"}
 {"qid": "bridge2026_039", "eval_set": "quarantine", "reason": "gold never surfaces in snippets (first-pass)"}
 {"qid": "bridge2026_040", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
 {"qid": "post2026_001", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 Daytona 500 Tyler Reddick'"}

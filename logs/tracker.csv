@@ -1,3 +1,5 @@
-run_id,prompt_id,prompt_version,search_section_hash,suite_hash,timestamp,e2e_acc,rq1_recall,rq2_sim_acc,memory_conflict_acc,multi_hop_acc,search_budget_exhausted,avg_tool_calls,log_file
-4,1,wikipedia-search-v1,ca784d661f03,810b69763cb6,2026-06-12T23:08:06+00:00,0.727,0.818,1.0,1.0,0.6,4,2.6,logs/run_004.jsonl
-5,0,wikipedia-search-v0,654c943a295f,810b69763cb6,2026-06-12T23:15:41+00:00,0.727,0.727,1.0,1.0,0.6,1,2.3,logs/run_005.jsonl
+run_id,prompt_id,prompt_version,search_section_hash,suite_hash,max_uses,timestamp,e2e_acc,rq1_recall,rq2_sim_acc,memory_conflict_acc,multi_hop_acc,search_budget_exhausted,avg_tool_calls,log_file
+6,2,wikipedia-search-v2,237392578717,804b73ef28a0,4,2026-06-12T23:32:34+00:00,0.909,0.909,1.0,1.0,1.0,3,2.5,logs/run_006.jsonl
+7,1,wikipedia-search-v1,ca784d661f03,804b73ef28a0,4,2026-06-12T23:35:23+00:00,0.909,0.818,1.0,1.0,1.0,1,2.2,logs/run_007.jsonl
+8,0,wikipedia-search-v0,654c943a295f,804b73ef28a0,4,2026-06-12T23:37:29+00:00,0.909,1.0,1.0,1.0,1.0,0,2.3,logs/run_008.jsonl
+9,2,wikipedia-search-v2,237392578717,804b73ef28a0,10,2026-06-12T23:41:57+00:00,0.909,1.0,1.0,1.0,1.0,1,3.5,logs/run_009.jsonl

@@ -44,13 +44,16 @@ you acknowledge uncertainty rather than guessing.
 #    factual questions; no stop/quote/citation/evidence-over-memory rules.
 # 1  wikipedia-search-v1: reasonable-effort section — search before answering,
 #    evidence over memory, query refinement, lead-then-cite, abstain on miss.
-# 2  wikipedia-search-v2: + multi-hop decomposition/persistence bullet. RCA of
-#    v1 showed the residual recall/accuracy misses split into eval defects
-#    (false-positive fixtures) and one real gap: not completing the
-#    entity->attribute chain on bridge questions within the search budget.
-#    No measurable gain over v1 (run_003) — the suite can't resolve it yet
-#    (see README deep dive). Reverted to v1 as the working prompt; fix the
-#    eval before the next prompt step. v2 text preserved in git history.
+# 2  wikipedia-search-v2: v1 + generalizable search-competence behaviors from
+#    first-principles RCA of v1's e2e misses — read all results, decompose
+#    indirect references (find the entity, then search it by name), diversify
+#    queries on a miss (new angle, not a reword), never invent a name to search.
+#    Result (run_006): NOT adopted. On the validated suite v0 ≈ v1 ≈ v2 (all
+#    e2e 0.909; rq1 differences are n=11 noise — minimal v0 scored highest) and
+#    a max_uses=10 ablation (run_009) didn't raise e2e. The prompt isn't the
+#    bottleneck at this eval's resolution — the e2e gain came from the eval
+#    reroute. Kept v1 (prefer shorter at equal perf; v1 keeps the principled
+#    evidence-over-memory/abstention guidance). v0/v2 text in git history.
 PROMPT_ID = 1
 SEARCH_SECTION_VERSION = "wikipedia-search-v1"
 SEARCH_SECTION = """\
