@@ -1,0 +1,83 @@
+{"qid": "bridge2026_001", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Tyler Reddick Michael Jordan'"}
+{"qid": "bridge2026_002", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Aaron Rai'"}
+{"qid": "bridge2026_003", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Péter Magyar Member of the European Parliament'"}
+{"qid": "bridge2026_004", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Kyle Busch Joe Gibbs Racing'"}
+{"qid": "bridge2026_005", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_006", "eval_set": "disproved", "reason": "confident-wrong closed-book (memory conflict)"}
+{"qid": "bridge2026_007", "eval_set": "disproved", "reason": "confident-wrong closed-book (memory conflict)"}
+{"qid": "bridge2026_008", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_009", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Robert Abela'"}
+{"qid": "bridge2026_010", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Robert Abela'"}
+{"qid": "bridge2026_011", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_012", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_013", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Johannes Høsflot Klæbo'"}
+{"qid": "bridge2026_014", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Johannes Høsflot Klæbo'"}
+{"qid": "bridge2026_015", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Gujarat Titans Narendra Modi Stadium'"}
+{"qid": "bridge2026_016", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Gujarat Titans'"}
+{"qid": "bridge2026_017", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Denny Hamlin'"}
+{"qid": "bridge2026_018", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Péter Magyar'"}
+{"qid": "bridge2026_019", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Aaron Rai'"}
+{"qid": "bridge2026_020", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_021", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Felix Rosenqvist'"}
+{"qid": "bridge2026_022", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_023", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_024", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Arsenal Islington'"}
+{"qid": "bridge2026_025", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Avi Lewis'"}
+{"qid": "bridge2026_026", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Avi Lewis broadcasting'"}
+{"qid": "bridge2026_027", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Balen Shah'"}
+{"qid": "bridge2026_028", "eval_set": "quarantine", "reason": "gold never surfaces in snippets (first-pass)"}
+{"qid": "bridge2026_029", "eval_set": "dropped", "reason": "degenerate bridge (hop1_article == hop2_article)"}
+{"qid": "bridge2026_030", "eval_set": "dropped", "reason": "degenerate bridge (hop1_article == hop2_article)"}
+{"qid": "bridge2026_031", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "bridge2026_032", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Kimi Antonelli Bologna'"}
+{"qid": "bridge2026_033", "eval_set": "post2026_multi_sim", "reason": "sim-only: gold needs gold-bearing query 'Puskás Aréna 67,215'"}
+{"qid": "bridge2026_034", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Avi Lewis'"}
+{"qid": "bridge2026_035", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Maja Chwalinska'"}
+{"qid": "bridge2026_036", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Lucas Pinheiro Braathen'"}
+{"qid": "bridge2026_037", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Kimi Antonelli'"}
+{"qid": "bridge2026_038", "eval_set": "post2026_multi", "reason": "live: gold via gold-free query 'Maja Chwalinska'"}
+{"qid": "bridge2026_039", "eval_set": "quarantine", "reason": "gold never surfaces in snippets (first-pass)"}
+{"qid": "bridge2026_040", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "post2026_001", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 Daytona 500 Tyler Reddick'"}
+{"qid": "post2026_002", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'Which film won Best Picture at the 98th Academy Awards?'"}
+{"qid": "post2026_003", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query \"98th Academy Awards Conan O'Brien\""}
+{"qid": "post2026_004", "eval_set": "quarantine", "reason": "snippets state nominations, not win count — substring false positive at authoring"}
+{"qid": "post2026_005", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'Who won the 2026 Djiboutian presidential election?'"}
+{"qid": "post2026_006", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'Which party won the 2026 Hungarian parliamentary election?'"}
+{"qid": "post2026_007", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "post2026_008", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 Cape Verdean parliamentary election Francisco Carvalho'"}
+{"qid": "post2026_009", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'Which party won the 2026 Maltese general election?'"}
+{"qid": "post2026_010", "eval_set": "quarantine", "reason": "gold string appears in results but no snippet states the election winner"}
+{"qid": "post2026_011", "eval_set": "post2026_single", "reason": "live: gold via gold-free query '2026 Colombian presidential election'"}
+{"qid": "post2026_012", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'Who won the 2026 PGA Championship?'"}
+{"qid": "post2026_013", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "post2026_014", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 Indian Premier League Royal Challengers Bengaluru'"}
+{"qid": "post2026_015", "eval_set": "quarantine", "reason": "Wikipedia self-contradicts (medal table: 18 golds; Norway page: 17th gold record)"}
+{"qid": "post2026_016", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query 'Kami Rita 32'"}
+{"qid": "post2026_017", "eval_set": "disproved", "reason": "confident-wrong closed-book (memory conflict)"}
+{"qid": "post2026_018", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "post2026_019", "eval_set": "quarantine", "reason": "gold never surfaces in snippets (first-pass)"}
+{"qid": "post2026_020", "eval_set": "disproved", "reason": "confident-wrong closed-book (memory conflict)"}
+{"qid": "post2026_021", "eval_set": "post2026_single", "reason": "live: gold via gold-free query \"2026 Men's T20 World Cup\""}
+{"qid": "post2026_022", "eval_set": "quarantine", "reason": "gold never surfaces in snippets (first-pass)"}
+{"qid": "post2026_023", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "post2026_024", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 Indianapolis 500 Felix Rosenqvist'"}
+{"qid": "post2026_025", "eval_set": "quarantine", "reason": "gold never surfaces in snippets (first-pass)"}
+{"qid": "post2026_026", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 UEFA Champions League final Arsenal'"}
+{"qid": "post2026_027", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'In which city was the 2025-26 UEFA Champions League final held?'"}
+{"qid": "post2026_028", "eval_set": "quarantine", "reason": "gold never surfaces in snippets (first-pass)"}
+{"qid": "post2026_029", "eval_set": "post2026_single", "reason": "live: gold via gold-free query \"Who won the men's singles title at the 2026 French Open?\""}
+{"qid": "post2026_030", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 French Open Mirra Andreeva'"}
+{"qid": "post2026_031", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'Which team did the San Antonio Spurs defeat to reach the 2026 NBA Finals?'"}
+{"qid": "post2026_032", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 NBA playoffs Victor Wembanyama'"}
+{"qid": "post2026_033", "eval_set": "post2026_single", "reason": "live: gold via gold-free query \"Which country did Lucas Pinheiro Braathen represent when he won the men's giant slalom at the 2026 Winter Olympics?\""}
+{"qid": "post2026_034", "eval_set": "dropped", "reason": "leaked: Sonnet answered correctly closed-book (no search needed)"}
+{"qid": "post2026_035", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query '2026 Real Madrid CF presidential election Enrique Riquelme'"}
+{"qid": "post2026_036", "eval_set": "post2026_single", "reason": "live: gold via gold-free query \"Who was elected leader of Canada's New Democratic Party in 2026?\""}
+{"qid": "post2026_037", "eval_set": "post2026_single", "reason": "live: gold via gold-free query 'Which party won the 2026 Nepalese general election?'"}
+{"qid": "post2026_038", "eval_set": "disproved", "reason": "confident-wrong closed-book (memory conflict)"}
+{"qid": "post2026_039", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query 'Shai Gilgeous-Alexander 127'"}
+{"qid": "post2026_040", "eval_set": "post2026_single_sim", "reason": "sim-only: gold needs gold-bearing query 'Artemis III Luca Parmitano'"}
+{"qid": "post2026mh_002", "eval_set": "post2026_multi_sim", "reason": "preserved: authored multi_sim (not in candidate pool)"}
+{"qid": "post2026mh_003", "eval_set": "post2026_multi_sim", "reason": "preserved: authored multi_sim (not in candidate pool)"}
+{"qid": "post2026mh_005", "eval_set": "disproved", "reason": "preserved: authored disproved (not in candidate pool)"}

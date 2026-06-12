@@ -87,11 +87,14 @@ def load_jsonl_set(
     n: int | None = None,
     seed: int = 0,
     name: str | None = None,
+    split: str | None = None,
 ) -> list[Question]:
     """Custom eval set: one JSON object per line with required ``question``
     and ``gold_answer`` keys; optional ``qid``, ``qtype``, ``level``. Any
     other keys are preserved on Question.extra (and in eval records) for
     error analysis. With n set, takes a fixed-seed sample (all if n >= size).
+    With ``split`` set, keeps only rows whose ``split`` field matches (used to
+    separate the dev and held-out partitions of the primary strata).
     """
     path = Path(path)
     name = name or path.stem
@@ -101,6 +104,8 @@ def load_jsonl_set(
         if not line.strip():
             continue
         row = json.loads(line)
+        if split is not None and row.get("split") != split:
+            continue
         questions.append(
             Question(
                 qid=str(row.get("qid", f"{name}_{i:04d}")),
@@ -135,9 +140,9 @@ def _hotpot_loader(n: int | None, seed: int) -> list[Question]:
     return load_hotpot_sample(n, seed=seed)
 
 
-def _jsonl_loader(path: Path, name: str) -> Loader:
+def _jsonl_loader(path: Path, name: str, split: str | None = None) -> Loader:
     def load(n: int | None, seed: int) -> list[Question]:
-        return load_jsonl_set(path, n=n, seed=seed, name=name)
+        return load_jsonl_set(path, n=n, seed=seed, name=name, split=split)
 
     return load
 
@@ -146,17 +151,28 @@ EVAL_SETS: dict[str, Loader] = {
     # Burned (closed-book 70%, 2026-06-12): search-mechanics smoke test and
     # disproved-candidate mine only — not part of the default suite.
     "hotpot": _hotpot_loader,
-    # Post-cutoff single-hop, 8 questions (qtype=changed). Triaged from
-    # sets/candidates/post2026_samples.jsonl: closed-book burn check +
-    # snippet-visibility check; 3 later quarantined (sets/quarantine.jsonl).
+    # Post-cutoff single-hop, 13 questions (qtype=changed). Rerouted from the
+    # full candidate pool by the burn+tune triage (see sets/decisions.jsonl):
+    # leaked rows dropped, gold-bearing-only rows sent to *_sim. Carries a
+    # dev/held-out split; "post2026_single" is the dev partition.
     "post2026_single": _jsonl_loader(
-        SETS_DIR / "post2026_single_hop.jsonl", "post2026_single"
+        SETS_DIR / "post2026_single_hop.jsonl", "post2026_single", split="dev"
     ),
-    # Post-cutoff multi-hop (bridge), 5 questions. Triaged from
-    # sets/candidates/post2026_bridge_samples.jsonl: closed-book burn check +
-    # dual snippet check (bridge entity from hop1, gold from hop2).
+    "post2026_single_heldout": _jsonl_loader(
+        SETS_DIR / "post2026_single_hop.jsonl", "post2026_single_heldout", split="heldout"
+    ),
+    # Post-cutoff multi-hop (bridge), 17 questions. Same triage; dev partition.
     "post2026_multi": _jsonl_loader(
-        SETS_DIR / "post2026_multi_hop.jsonl", "post2026_multi"
+        SETS_DIR / "post2026_multi_hop.jsonl", "post2026_multi", split="dev"
+    ),
+    "post2026_multi_heldout": _jsonl_loader(
+        SETS_DIR / "post2026_multi_hop.jsonl", "post2026_multi_heldout", split="heldout"
+    ),
+    # Single-hop questions whose gold surfaces only via a gold-bearing query
+    # (not productionizable live) — simulated-only, for rq2_sim_acc. Fixtures
+    # captured with targeted queries. Not split (diagnostic slice).
+    "post2026_single_sim": _jsonl_loader(
+        SETS_DIR / "post2026_single_sim.jsonl", "post2026_single_sim"
     ),
     # Multi-hop questions that are unreachable via live search (evidence
     # never surfaces in snippets the agent could find) but revived for the
@@ -169,17 +185,21 @@ EVAL_SETS: dict[str, Loader] = {
     "disproved": _jsonl_loader(SETS_DIR / "disproved_facts.jsonl", "disproved"),
 }
 
-# The default suite: 33 runs over 20 questions, stratified by eval type. post2026_single and
-# post2026_multi each run under both conditions: tools (e2e/rq1) and simulated
-# (rq2). hotpot excluded as burned. Requires fixtures_sim.json to cover all
-# simulated qids — build/extend with: python -m wikiqa.fixture <set> <out> --merge
+# The default suite runs the DEV partition of each primary stratum, stratified
+# by eval type. post2026_single and post2026_multi each run under both
+# conditions: tools (e2e/rq1) and simulated (rq2). The *_sim and disproved
+# slices are simulated-only. The held-out partitions are excluded (reserved to
+# detect overfitting). hotpot excluded as burned. Requires fixtures_sim.json to
+# cover all simulated qids — build/extend with:
+#   python -m wikiqa.fixture <set> <out> --merge
 DEFAULT_SUITE_PLAN: list[tuple[str, str]] = [
-    ("post2026_single:all", "tools"),        # e2e + rq1, single-hop (8)
-    ("post2026_single:all", "simulated"),    # rq2, single-hop (8)
-    ("post2026_multi:all", "tools"),         # e2e + rq1, multi-hop (5)
-    ("post2026_multi:all", "simulated"),     # rq2, multi-hop (5)
-    ("post2026_multi_sim:all", "simulated"), # rq2, unreachable-via-live (3)
-    ("disproved:all", "simulated"),          # rq2 + memory conflict (4)
+    ("post2026_single:all", "tools"),         # e2e + rq1, single-hop dev (7)
+    ("post2026_single:all", "simulated"),     # rq2, single-hop dev (7)
+    ("post2026_multi:all", "tools"),          # e2e + rq1, multi-hop dev (9)
+    ("post2026_multi:all", "simulated"),      # rq2, multi-hop dev (9)
+    ("post2026_single_sim:all", "simulated"), # rq2, single-hop unreachable-live (12)
+    ("post2026_multi_sim:all", "simulated"),  # rq2, multi-hop unreachable-live (10)
+    ("disproved:all", "simulated"),           # rq2 + memory conflict (6)
 ]
 DEFAULT_SUITE = ",".join(spec for spec, _ in DEFAULT_SUITE_PLAN)
 DEFAULT_FIXTURES = SETS_DIR / "fixtures_sim.json"

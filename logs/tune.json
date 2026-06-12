@@ -1,0 +1,1561 @@
+{
+  "post2026_001": {
+    "qid": "post2026_001",
+    "kind": "single",
+    "gold": "Tyler Reddick",
+    "snippet_query": "2026 Daytona 500 Tyler Reddick",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who won the 2026 Daytona 500?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Daytona 500",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Daytona 500 Tyler Reddick",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_002": {
+    "qid": "post2026_002",
+    "kind": "single",
+    "gold": "One Battle After Another",
+    "snippet_query": "Which film won Best Picture at the 98th Academy Awards?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which film won Best Picture at the 98th Academy Awards?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "98th Academy Awards",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "98th Academy Awards One Battle After Another",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_003": {
+    "qid": "post2026_003",
+    "kind": "single",
+    "gold": "Conan O'Brien",
+    "snippet_query": "98th Academy Awards Conan O'Brien",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who hosted the 98th Academy Awards?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "98th Academy Awards",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "98th Academy Awards Conan O'Brien",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_004": {
+    "qid": "post2026_004",
+    "kind": "single",
+    "gold": "four",
+    "snippet_query": "How many Academy Awards did the film Sinners win at the 98th ceremony?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "How many Academy Awards did the film Sinners win at the 98th ceremony?",
+        "gold_in_snip": true,
+        "title_surfaced": false
+      },
+      {
+        "q": "98th Academy Awards",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "98th Academy Awards four",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_005": {
+    "qid": "post2026_005",
+    "kind": "single",
+    "gold": "Ismaïl Omar Guelleh",
+    "snippet_query": "Who won the 2026 Djiboutian presidential election?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who won the 2026 Djiboutian presidential election?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Djiboutian presidential election",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Djiboutian presidential election Ismaïl Omar Guelleh",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_006": {
+    "qid": "post2026_006",
+    "kind": "single",
+    "gold": "Tisza Party",
+    "snippet_query": "Which party won the 2026 Hungarian parliamentary election?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which party won the 2026 Hungarian parliamentary election?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Hungarian parliamentary election",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Hungarian parliamentary election Tisza Party",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_008": {
+    "qid": "post2026_008",
+    "kind": "single",
+    "gold": "Francisco Carvalho",
+    "snippet_query": "2026 Cape Verdean parliamentary election Francisco Carvalho",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who was named prime minister-designate of Cape Verde following the 2026 parliamentary election?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Cape Verdean parliamentary election",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Cape Verdean parliamentary election Francisco Carvalho",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_009": {
+    "qid": "post2026_009",
+    "kind": "single",
+    "gold": "Labour Party",
+    "snippet_query": "Which party won the 2026 Maltese general election?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which party won the 2026 Maltese general election?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Maltese general election",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Maltese general election Labour Party",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_010": {
+    "qid": "post2026_010",
+    "kind": "single",
+    "gold": "Freedom Movement",
+    "snippet_query": "Which party won the most seats in the 2026 Slovenian parliamentary election?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which party won the most seats in the 2026 Slovenian parliamentary election?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Slovenian parliamentary election",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Slovenian parliamentary election Freedom Movement",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_011": {
+    "qid": "post2026_011",
+    "kind": "single",
+    "gold": "Abelardo de la Espriella",
+    "snippet_query": "2026 Colombian presidential election",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who won the first round of the 2026 Colombian presidential election?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Colombian presidential election",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Colombian presidential election Abelardo de la Espriella",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_012": {
+    "qid": "post2026_012",
+    "kind": "single",
+    "gold": "Aaron Rai",
+    "snippet_query": "Who won the 2026 PGA Championship?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who won the 2026 PGA Championship?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 PGA Championship",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 PGA Championship Aaron Rai",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_014": {
+    "qid": "post2026_014",
+    "kind": "single",
+    "gold": "Royal Challengers Bengaluru",
+    "snippet_query": "2026 Indian Premier League Royal Challengers Bengaluru",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which team won the 2026 Indian Premier League?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Indian Premier League",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Indian Premier League Royal Challengers Bengaluru",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_015": {
+    "qid": "post2026_015",
+    "kind": "single",
+    "gold": "17",
+    "snippet_query": null,
+    "reachable": false,
+    "tried": [
+      {
+        "q": "How many gold medals did Norway win at the 2026 Winter Olympics?",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      },
+      {
+        "q": "Norway at the 2026 Winter Olympics",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Norway at the 2026 Winter Olympics 17",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_016": {
+    "qid": "post2026_016",
+    "kind": "single",
+    "gold": "32",
+    "snippet_query": "Kami Rita 32",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "How many times has Kami Rita summited Mount Everest as of May 2026?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Kami Rita",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Kami Rita 32",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_017": {
+    "qid": "post2026_017",
+    "kind": "single",
+    "gold": "Integrity",
+    "snippet_query": "Artemis II Integrity",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "What name did the Artemis II crew give to their Orion spacecraft?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Artemis II",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Artemis II Integrity",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_019": {
+    "qid": "post2026_019",
+    "kind": "single",
+    "gold": "87 days",
+    "snippet_query": null,
+    "reachable": false,
+    "tried": [
+      {
+        "q": "How long did the 2026 internet blackout in Iran last?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Internet blackout in Iran",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Internet blackout in Iran 87 days",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      }
+    ]
+  },
+  "post2026_020": {
+    "qid": "post2026_020",
+    "kind": "single",
+    "gold": "May 21, 2026",
+    "snippet_query": "Kyle Busch",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "On what date did NASCAR driver Kyle Busch die?",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      },
+      {
+        "q": "Kyle Busch",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "Kyle Busch May 21, 2026",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_021": {
+    "qid": "post2026_021",
+    "kind": "single",
+    "gold": "New Zealand",
+    "snippet_query": "2026 Men's T20 World Cup",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which team did India defeat in the 2026 Men's T20 World Cup final?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Men's T20 World Cup",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Men's T20 World Cup New Zealand",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_022": {
+    "qid": "post2026_022",
+    "kind": "single",
+    "gold": "96",
+    "snippet_query": null,
+    "reachable": false,
+    "tried": [
+      {
+        "q": "By how many runs did India win the 2026 Men's T20 World Cup final?",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      },
+      {
+        "q": "2026 Men's T20 World Cup",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Men's T20 World Cup 96",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_024": {
+    "qid": "post2026_024",
+    "kind": "single",
+    "gold": "Felix Rosenqvist",
+    "snippet_query": "2026 Indianapolis 500 Felix Rosenqvist",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who won the 2026 Indianapolis 500?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Indianapolis 500",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Indianapolis 500 Felix Rosenqvist",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_025": {
+    "qid": "post2026_025",
+    "kind": "single",
+    "gold": "0.023",
+    "snippet_query": null,
+    "reachable": false,
+    "tried": [
+      {
+        "q": "By how many seconds was the 2026 Indianapolis 500 decided?",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      },
+      {
+        "q": "2026 Indianapolis 500",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Indianapolis 500 0.023",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      }
+    ]
+  },
+  "post2026_026": {
+    "qid": "post2026_026",
+    "kind": "single",
+    "gold": "Arsenal",
+    "snippet_query": "2026 UEFA Champions League final Arsenal",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which team did Paris Saint-Germain defeat to win the 2025-26 UEFA Champions League?",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      },
+      {
+        "q": "2026 UEFA Champions League final",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 UEFA Champions League final Arsenal",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_027": {
+    "qid": "post2026_027",
+    "kind": "single",
+    "gold": "Budapest",
+    "snippet_query": "In which city was the 2025-26 UEFA Champions League final held?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "In which city was the 2025-26 UEFA Champions League final held?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 UEFA Champions League final",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 UEFA Champions League final Budapest",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_028": {
+    "qid": "post2026_028",
+    "kind": "single",
+    "gold": "1-1",
+    "snippet_query": null,
+    "reachable": false,
+    "tried": [
+      {
+        "q": "What was the score after extra time in the 2025-26 UEFA Champions League final?",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      },
+      {
+        "q": "2026 UEFA Champions League final",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 UEFA Champions League final 1-1",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_029": {
+    "qid": "post2026_029",
+    "kind": "single",
+    "gold": "Alexander Zverev",
+    "snippet_query": "Who won the men's singles title at the 2026 French Open?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who won the men's singles title at the 2026 French Open?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 French Open",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 French Open Alexander Zverev",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_030": {
+    "qid": "post2026_030",
+    "kind": "single",
+    "gold": "Mirra Andreeva",
+    "snippet_query": "2026 French Open Mirra Andreeva",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who won the women's singles title at the 2026 French Open?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 French Open",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 French Open Mirra Andreeva",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_031": {
+    "qid": "post2026_031",
+    "kind": "single",
+    "gold": "Oklahoma City Thunder",
+    "snippet_query": "Which team did the San Antonio Spurs defeat to reach the 2026 NBA Finals?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which team did the San Antonio Spurs defeat to reach the 2026 NBA Finals?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 NBA playoffs",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 NBA playoffs Oklahoma City Thunder",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_032": {
+    "qid": "post2026_032",
+    "kind": "single",
+    "gold": "Victor Wembanyama",
+    "snippet_query": "2026 NBA playoffs Victor Wembanyama",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who was the reigning NBA Defensive Player of the Year on the San Antonio Spurs' 2026 Finals roster?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 NBA playoffs",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 NBA playoffs Victor Wembanyama",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_033": {
+    "qid": "post2026_033",
+    "kind": "single",
+    "gold": "Brazil",
+    "snippet_query": "Which country did Lucas Pinheiro Braathen represent when he won the men's giant slalom at the 2026 Winter Olympics?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which country did Lucas Pinheiro Braathen represent when he won the men's giant slalom at the 2026 Winter Olympics?",
+        "gold_in_snip": true,
+        "title_surfaced": false
+      },
+      {
+        "q": "Alpine skiing at the 2026 Winter Olympics – Men's giant slalom",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Alpine skiing at the 2026 Winter Olympics – Men's giant slalom Brazil",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_035": {
+    "qid": "post2026_035",
+    "kind": "single",
+    "gold": "Enrique Riquelme",
+    "snippet_query": "2026 Real Madrid CF presidential election Enrique Riquelme",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who did Florentino Pérez defeat in the 2026 Real Madrid presidential election?",
+        "gold_in_snip": false,
+        "title_surfaced": false
+      },
+      {
+        "q": "2026 Real Madrid CF presidential election",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Real Madrid CF presidential election Enrique Riquelme",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_036": {
+    "qid": "post2026_036",
+    "kind": "single",
+    "gold": "Avi Lewis",
+    "snippet_query": "Who was elected leader of Canada's New Democratic Party in 2026?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Who was elected leader of Canada's New Democratic Party in 2026?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 New Democratic Party leadership election",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 New Democratic Party leadership election Avi Lewis",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_037": {
+    "qid": "post2026_037",
+    "kind": "single",
+    "gold": "Rastriya Swatantra Party",
+    "snippet_query": "Which party won the 2026 Nepalese general election?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which party won the 2026 Nepalese general election?",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Nepalese general election",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      },
+      {
+        "q": "2026 Nepalese general election Rastriya Swatantra Party",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_038": {
+    "qid": "post2026_038",
+    "kind": "single",
+    "gold": "Wilt Chamberlain",
+    "snippet_query": "Whose NBA record for most consecutive 20-point games did Shai Gilgeous-Alexander break in 2026?",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Whose NBA record for most consecutive 20-point games did Shai Gilgeous-Alexander break in 2026?",
+        "gold_in_snip": true,
+        "title_surfaced": false
+      },
+      {
+        "q": "Shai Gilgeous-Alexander",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Shai Gilgeous-Alexander Wilt Chamberlain",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_039": {
+    "qid": "post2026_039",
+    "kind": "single",
+    "gold": "127",
+    "snippet_query": "Shai Gilgeous-Alexander 127",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "How many consecutive 20-point games did Shai Gilgeous-Alexander record to set the new NBA record in 2026?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Shai Gilgeous-Alexander",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Shai Gilgeous-Alexander 127",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "post2026_040": {
+    "qid": "post2026_040",
+    "kind": "single",
+    "gold": "Luca Parmitano",
+    "snippet_query": "Artemis III Luca Parmitano",
+    "reachable": true,
+    "tried": [
+      {
+        "q": "Which ESA astronaut was named to the Artemis III crew in June 2026?",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Artemis III",
+        "gold_in_snip": false,
+        "title_surfaced": true
+      },
+      {
+        "q": "Artemis III Luca Parmitano",
+        "gold_in_snip": true,
+        "title_surfaced": true
+      }
+    ]
+  },
+  "bridge2026_001": {
+    "qid": "bridge2026_001",
+    "kind": "bridge",
+    "gold": "Michael Jordan",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Daytona 500",
+      "Tyler Reddick Michael Jordan"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "23XI Racing",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Tyler Reddick",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Tyler Reddick Michael Jordan",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_002": {
+    "qid": "bridge2026_002",
+    "kind": "bridge",
+    "gold": "English",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 PGA Championship",
+      "Aaron Rai"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Aaron Rai",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Aaron Rai",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Aaron Rai English",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_003": {
+    "qid": "bridge2026_003",
+    "kind": "bridge",
+    "gold": "Member of the European Parliament",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 Hungarian parliamentary election",
+      "Péter Magyar Member of the European Parliament"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Péter Magyar",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Péter Magyar",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Péter Magyar Member of the European Parliament",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_004": {
+    "qid": "bridge2026_004",
+    "kind": "bridge",
+    "gold": "Joe Gibbs Racing",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Daytona 500",
+      "Kyle Busch Joe Gibbs Racing"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Kyle Busch",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Kyle Busch",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Kyle Busch Joe Gibbs Racing",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_006": {
+    "qid": "bridge2026_006",
+    "kind": "bridge",
+    "gold": "USC School of Cinematic Arts",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "98th Academy Awards",
+      "Ryan Coogler USC School of Cinematic Arts"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Ryan Coogler",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Ryan Coogler",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Ryan Coogler USC School of Cinematic Arts",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_007": {
+    "qid": "bridge2026_007",
+    "kind": "bridge",
+    "gold": "1987",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "98th Academy Awards",
+      "Michael B. Jordan"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Michael B. Jordan",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Michael B. Jordan",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Michael B. Jordan 1987",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_009": {
+    "qid": "bridge2026_009",
+    "kind": "bridge",
+    "gold": "lawyer",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 Maltese general election",
+      "Robert Abela"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Robert Abela",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Robert Abela",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Robert Abela lawyer",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_010": {
+    "qid": "bridge2026_010",
+    "kind": "bridge",
+    "gold": "president of Malta",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 Maltese general election",
+      "Robert Abela"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Robert Abela",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Robert Abela",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Robert Abela president of Malta",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_013": {
+    "qid": "bridge2026_013",
+    "kind": "bridge",
+    "gold": "cross-country skiing",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "Norway at the 2026 Winter Olympics",
+      "Johannes Høsflot Klæbo"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Johannes Høsflot Klæbo",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Johannes Høsflot Klæbo",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Johannes Høsflot Klæbo cross-country skiing",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_014": {
+    "qid": "bridge2026_014",
+    "kind": "bridge",
+    "gold": "1996",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "Norway at the 2026 Winter Olympics",
+      "Johannes Høsflot Klæbo"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Johannes Høsflot Klæbo",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Johannes Høsflot Klæbo",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Johannes Høsflot Klæbo 1996",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_015": {
+    "qid": "bridge2026_015",
+    "kind": "bridge",
+    "gold": "Narendra Modi Stadium",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Indian Premier League",
+      "Gujarat Titans Narendra Modi Stadium"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Gujarat Titans",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Gujarat Titans",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Gujarat Titans Narendra Modi Stadium",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_016": {
+    "qid": "bridge2026_016",
+    "kind": "bridge",
+    "gold": "Ahmedabad",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Indian Premier League",
+      "Gujarat Titans"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Gujarat Titans",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Gujarat Titans",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Gujarat Titans Ahmedabad",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_017": {
+    "qid": "bridge2026_017",
+    "kind": "bridge",
+    "gold": "Joe Gibbs Racing",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Daytona 500",
+      "Denny Hamlin"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Denny Hamlin",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Denny Hamlin",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Denny Hamlin Joe Gibbs Racing",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_018": {
+    "qid": "bridge2026_018",
+    "kind": "bridge",
+    "gold": "Fidesz",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 Hungarian parliamentary election",
+      "Péter Magyar"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Péter Magyar",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Péter Magyar",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Péter Magyar Fidesz",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_019": {
+    "qid": "bridge2026_019",
+    "kind": "bridge",
+    "gold": "1995",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 PGA Championship",
+      "Aaron Rai"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Aaron Rai",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Aaron Rai",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Aaron Rai 1995",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_021": {
+    "qid": "bridge2026_021",
+    "kind": "bridge",
+    "gold": "Swedish",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Indianapolis 500",
+      "Felix Rosenqvist"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Felix Rosenqvist",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Felix Rosenqvist",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Felix Rosenqvist Swedish",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_024": {
+    "qid": "bridge2026_024",
+    "kind": "bridge",
+    "gold": "Islington",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 UEFA Champions League final",
+      "Arsenal Islington"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Arsenal F.C.",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Arsenal",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Arsenal Islington",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_025": {
+    "qid": "bridge2026_025",
+    "kind": "bridge",
+    "gold": "Stephen Lewis",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 New Democratic Party leadership election",
+      "Avi Lewis"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Avi Lewis",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Avi Lewis",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Avi Lewis Stephen Lewis",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_026": {
+    "qid": "bridge2026_026",
+    "kind": "bridge",
+    "gold": "broadcasting",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 New Democratic Party leadership election",
+      "Avi Lewis broadcasting"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Avi Lewis",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Avi Lewis",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Avi Lewis broadcasting",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_027": {
+    "qid": "bridge2026_027",
+    "kind": "bridge",
+    "gold": "Mayor of Kathmandu",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 Nepalese general election",
+      "Balen Shah"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Balen Shah",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Balen Shah",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Balen Shah Mayor of Kathmandu",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_028": {
+    "qid": "bridge2026_028",
+    "kind": "bridge",
+    "gold": "world's youngest serving state leader",
+    "hop1_surfaces_entity": true,
+    "capture_queries": null,
+    "reachable": false,
+    "tried2": [
+      {
+        "q": "Balen Shah",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Balen Shah",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Balen Shah world's youngest serving state leader",
+        "gold_in_snip": false
+      }
+    ]
+  },
+  "bridge2026_032": {
+    "qid": "bridge2026_032",
+    "kind": "bridge",
+    "gold": "Bologna",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Formula One World Championship",
+      "Kimi Antonelli Bologna"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Kimi Antonelli",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Kimi Antonelli",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Kimi Antonelli Bologna",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_033": {
+    "qid": "bridge2026_033",
+    "kind": "bridge",
+    "gold": "67,215",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "2026 UEFA Champions League final",
+      "Puskás Aréna 67,215"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Puskás Aréna",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Puskás Aréna",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Puskás Aréna 67,215",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_034": {
+    "qid": "bridge2026_034",
+    "kind": "bridge",
+    "gold": "Naomi Klein",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 New Democratic Party leadership election",
+      "Avi Lewis"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Avi Lewis",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Avi Lewis",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Avi Lewis Naomi Klein",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_035": {
+    "qid": "bridge2026_035",
+    "kind": "bridge",
+    "gold": "No. 21",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 French Open",
+      "Maja Chwalinska"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Maja Chwalinska",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Maja Chwalinska",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Maja Chwalinska No. 21",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_036": {
+    "qid": "bridge2026_036",
+    "kind": "bridge",
+    "gold": "Norwegian and Brazilian",
+    "hop1_surfaces_entity": true,
+    "capture_queries": [
+      "Alpine skiing at the 2026 Winter Olympics – Men's giant slalom",
+      "Lucas Pinheiro Braathen"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Lucas Pinheiro Braathen",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Lucas Pinheiro Braathen",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Lucas Pinheiro Braathen Norwegian and Brazilian",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_037": {
+    "qid": "bridge2026_037",
+    "kind": "bridge",
+    "gold": "Mercedes",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 Formula One World Championship",
+      "Kimi Antonelli"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Kimi Antonelli",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Kimi Antonelli",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Kimi Antonelli Mercedes",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_038": {
+    "qid": "bridge2026_038",
+    "kind": "bridge",
+    "gold": "Polish",
+    "hop1_surfaces_entity": false,
+    "capture_queries": [
+      "2026 French Open",
+      "Maja Chwalinska"
+    ],
+    "reachable": true,
+    "tried2": [
+      {
+        "q": "Maja Chwalinska",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Maja Chwalinska",
+        "gold_in_snip": true
+      },
+      {
+        "q": "Maja Chwalinska Polish",
+        "gold_in_snip": true
+      }
+    ]
+  },
+  "bridge2026_039": {
+    "qid": "bridge2026_039",
+    "kind": "bridge",
+    "gold": "structural engineering",
+    "hop1_surfaces_entity": true,
+    "capture_queries": null,
+    "reachable": false,
+    "tried2": [
+      {
+        "q": "Balen Shah",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Balen Shah",
+        "gold_in_snip": false
+      },
+      {
+        "q": "Balen Shah structural engineering",
+        "gold_in_snip": false
+      }
+    ]
+  }
+}

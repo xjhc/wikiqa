@@ -8,7 +8,7 @@ Two primary conditions:
 Eval sets (--sets): comma-separated specs of the form name_or_path[:count].
 A name is a registered set (see EVAL_SETS in wikiqa/data.py); a path is a
 custom .jsonl set. Count defaults to -n; ":all" takes the entire set.
-The default is the full suite (33 runs over 20 questions, each stratum under its condition).
+The default is the full suite (60 runs over 44 dev questions, each stratum under its condition).
 
 Examples:
     python run_eval.py                                  # default suite, all strata

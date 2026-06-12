@@ -25,13 +25,13 @@ Four questions:
 3. Does it know when to keep searching? Needs a separate multi-hop eval set → `post2026_multi`, `multi_hop_acc`
 4. Does it know how to search? Given it searched, did the correct article surface? (RQ1) → `rq1_recall`
 
-Each is a feature on the search and eval harnesses; together they're the list of behaviors to prompt and eval. New evals needed: multi-hop, `rq1_recall`.
+Each is a feature on the search and eval harnesses; together they're the list of behaviors to prompt and eval. These motivated two evals now in place: the multi-hop set (`post2026_multi`) and `rq1_recall`.
 
 ## 4. Reasoning over search results
 
 Two questions:
 
-1. Can it use search results at all? Fixtures ([`wikiqa/fixture.py`](wikiqa/fixture.py)) return the correct article for every search — captured while authoring the eval set — so retrieval is held perfect and any failure is a use-of-evidence failure. Given it retrieved, does it answer correctly? (RQ2) → `rq2_sim_acc`
+1. Can it use search results at all? Fixtures ([`wikiqa/fixture.py`](wikiqa/fixture.py)) return the correct article for every search — captured during eval-set triage with queries verified to surface the gold — so retrieval is held perfect and any failure is a use-of-evidence failure. Given it retrieved, does it answer correctly? (RQ2) → `rq2_sim_acc`
 2. Does it use results over conflicting memory? A closed-book mode (no tools) mines questions Claude answers confidently wrong → `disproved`, `memory_conflict_acc`
 
 P2: abstention (say "I don't know" when retrieval fails), citation, groundedness (every part of the answer defensible), selection (pick the useful source among several).
@@ -63,24 +63,25 @@ Custom eval set, for two reasons:
 1. Out-of-corpus: facts from Feb 2026 or later, since Sonnet's cutoff is Jan 2026. We tried existing evals — HotpotQA is already burned: Sonnet scores 70% closed-book with zero searches ([`logs/cb_hotpot.summary.json`](logs/cb_hotpot.summary.json)), as expected given the cutoff. `hotpot` is kept as a smoke test only.
 2. In-distribution: the agent's only evidence channel is snippets from this specific Wikipedia API, so every question is verified to surface its answer through it.
 
-`disproved` additionally needs questions Sonnet initially gets confidently wrong — only findable by probing the model. Bonus: authoring captures a retrieval trace per question, exactly what `rq2_sim_acc` needs.
+`disproved` additionally needs questions Sonnet initially gets confidently wrong — only findable by probing the model (the burn step below). Bonus: triage captures a retrieval trace per question, exactly what `rq2_sim_acc` needs.
 
 Collection: recently edited Wikipedia pages from current events (Portal: Current events, Mar–Jun 2026). Opus generated candidates in a session, spot-checked; session logs kept for reproducibility (candidate pools in [`sets/candidates/`](sets/candidates/), scripted generator in [`fetch_qa.py`](fetch_qa.py)). Both single-hop and multi-hop, to test "does it know when to keep searching." To scale: make generation itself a prompted system, curate more, explore for coverage.
 
-The questions then went to Claude closed-book, with Opus judging, to mine `disproved`.
+Triage (every candidate, scripted): (1) **burn** — all rows go to Sonnet closed-book, Opus judging; a *correct* answer means the fact is in parametric memory, so the question can't test search and is dropped (`leaked`); a *confident-wrong* answer is mined into `disproved`. (2) **retrievability** — for each survivor, find a query whose snippet contains the gold. If a *gold-free* query (one not already naming the answer) surfaces it, the question is productionizable live; if only a *gold-bearing* query works, it can't be reached live but the evidence is still capturable, so it goes to the simulated-only `*_sim` sets; if nothing surfaces gold, it's quarantined. Every routing decision (qid → set + reason) is recorded in [`sets/decisions.jsonl`](sets/decisions.jsonl). Defective questions go to [`sets/quarantine.jsonl`](sets/quarantine.jsonl) with a reason, never silently deleted.
 
-Some multi-hop fallouts — the API never returns the evidence snippet, even manually — are still useful for `rq2_sim_acc`, so they're kept as `post2026_multi_sim`. Defective questions go to [`sets/quarantine.jsonl`](sets/quarantine.jsonl) with a reason, never silently deleted.
+The two primary strata (`post2026_single`, `post2026_multi`) carry a `dev`/`heldout` split (per-row `split` field; ~50/50, category-balanced). The default suite runs **dev** only; the held-out partition is reserved to detect overfitting and is never iterated on.
 
-| Set                  | n       | Type                                 | Condition   | Measures                      |
-| -------------------- | ------- | ------------------------------------ | ----------- | ----------------------------- |
-| `post2026_single`    | 8       | single-hop, post-cutoff              | `tools` + `simulated` | `e2e_acc`, `rq1_recall`, `rq2_sim_acc` |
-| `post2026_multi`     | 5       | multi-hop (bridge), post-cutoff      | `tools` + `simulated` | `multi_hop_acc`, `rq1_recall`, `rq2_sim_acc` |
-| `post2026_multi_sim` | 3       | multi-hop, evidence unreachable live | `simulated` | `rq2_sim_acc`                 |
-| `disproved`          | 4       | confident-wrong closed-book          | `simulated` | `memory_conflict_acc`         |
-| `quarantine`         | 3       | retired, defect noted per row        | —           | —                             |
-| `hotpot`             | sampled | burned (70% closed-book)             | smoke only  | search mechanics              |
+| Set                  | n (dev/held) | Type                                 | Condition   | Measures                      |
+| -------------------- | ------------ | ------------------------------------ | ----------- | ----------------------------- |
+| `post2026_single`    | 13 (7/6)     | single-hop, post-cutoff              | `tools` + `simulated` | `e2e_acc`, `rq1_recall`, `rq2_sim_acc` |
+| `post2026_multi`     | 17 (9/8)     | multi-hop (bridge), post-cutoff      | `tools` + `simulated` | `multi_hop_acc`, `rq1_recall`, `rq2_sim_acc` |
+| `post2026_single_sim`| 12           | single-hop, evidence unreachable live | `simulated` | `rq2_sim_acc`                 |
+| `post2026_multi_sim` | 10           | multi-hop, evidence unreachable live | `simulated` | `rq2_sim_acc`                 |
+| `disproved`          | 6            | confident-wrong closed-book          | `simulated` | `memory_conflict_acc`         |
+| `quarantine`         | 9            | retired, defect noted per row        | —           | —                             |
+| `hotpot`             | sampled      | burned (70% closed-book)             | smoke only  | search mechanics              |
 
-Set definitions and the default suite plan: [`wikiqa/data.py`](wikiqa/data.py).
+Set definitions and the default suite plan: [`wikiqa/data.py`](wikiqa/data.py). The default suite is 60 runs over 44 dev/diagnostic questions.
 
 ## Results
 
@@ -140,9 +141,10 @@ TBD — hillclimbing runs are next. One row per `SEARCH_SECTION_VERSION`, same s
 
 What exists today (all `wikipedia-search-v3`):
 
-- Closed-book on the post-cutoff candidate pools: 10% single-hop, 28% multi-hop — the sets do require search ([`logs/cb_post2026.summary.json`](logs/cb_post2026.summary.json), [`logs/cb_multihop.summary.json`](logs/cb_multihop.summary.json)).
+- The 80-row candidate pool (40 single + 40 bridge) has been fully burned and triaged into the sets above ([`sets/decisions.jsonl`](sets/decisions.jsonl)). Closed-book leak rate on the pool: 5/40 single, 9/40 bridge — the rest require search. Leaked rows were typically post-cutoff questions whose answer is a stable historical fact (e.g. "first crewed flight beyond LEO since Apollo 17").
 - `rq2_sim_acc` on the pre-quarantine 11-question single-hop set: 8/11 ([`logs/sim_post2026.summary.json`](logs/sim_post2026.summary.json)). All three misses were eval-set defects, not model failures — quarantined. On the surviving 8: 8/8.
 - `max_search_lim_hit`: 0 across all runs so far — the model stops within its search budget.
+- The v3 baseline over the finalized dev suite is the next run (the hillclimb starting point).
 
 ### Hillclimbing deep dive
 
@@ -169,14 +171,14 @@ Prints the full transcript — searches, snippets, thinking — then the answer 
 Run the eval:
 
 ```bash
-python run_eval.py                                   # default suite (33 runs over 20 questions)
+python run_eval.py                                   # default suite (60 runs over 44 dev questions)
 python run_eval.py --sets post2026_single:all --conditions tools,closed_book
 python run_eval.py --sets post2026_multi_sim:all --conditions simulated \
     --fixtures sets/fixtures_sim.json
 ```
 
-Per-question records (with transcripts) go to `logs/results.jsonl`; the summary + run metadata to `logs/results.summary.json`. Rebuild fixtures for the `simulated` condition with:
+Per-question records (with transcripts) go to `logs/run_<NNN>.jsonl` (the run id auto-increments via `logs/tracker.csv`); the summary + run metadata to the matching `logs/run_<NNN>.summary.json`. Override with `--out`. Rebuild or extend the `simulated`-condition fixtures (the default suite reads `sets/fixtures_sim.json`) per set with `--merge`:
 
 ```bash
-python -m wikiqa.fixture sets/post2026_single_hop.jsonl sets/fixtures_post2026_single.json
+python -m wikiqa.fixture sets/post2026_single_hop.jsonl sets/fixtures_sim.json --merge
 ```
