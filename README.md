@@ -44,7 +44,7 @@ Definitions: `rq2_sim_acc` is accuracy over all `simulated` runs, `disproved` in
 
 Priority: `e2e_acc`, then `rq1_recall`, then `rq2_sim_acc`.
 
-Every run logs comparability metadata ([`wikiqa/evaluate.py`](wikiqa/evaluate.py)): agent model, `prompt_version`, judge model + prompt hash, seed, set composition.
+Every run logs comparability metadata ([`wikiqa/evaluate.py`](wikiqa/evaluate.py)): agent model, `prompt_version` + a hash of the search section (catches a prompt edit without a version bump), judge model + judge prompt hash, seed, and a suite hash over the exact (qid, condition) list (catches silent suite drift, e.g. a quarantined question).
 
 ## 5. Prompt engineering: hillclimbing
 

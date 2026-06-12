@@ -17,6 +17,8 @@ COLUMNS = [
     "run_id",
     "prompt_id",
     "prompt_version",
+    "search_section_hash",
+    "suite_hash",
     "timestamp",
     "e2e_acc",
     "rq1_recall",

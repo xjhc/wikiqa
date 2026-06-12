@@ -145,6 +145,8 @@ def main() -> None:
             "run_id": run_id,
             "prompt_id": PROMPT_ID,
             "prompt_version": SEARCH_SECTION_VERSION,
+            "search_section_hash": meta.get("search_section_hash", ""),
+            "suite_hash": meta.get("suite_hash", ""),
             "timestamp": meta.get("timestamp", ""),
             **{k: nm.get(k, "") for k in (
                 "e2e_acc", "rq1_recall", "rq2_sim_acc",

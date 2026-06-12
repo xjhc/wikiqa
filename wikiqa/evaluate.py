@@ -16,6 +16,7 @@ from anthropic import AsyncAnthropic
 from .agent import (
     AGENT_MODEL,
     PROMPT_ID,
+    SEARCH_SECTION,
     SEARCH_SECTION_VERSION,
     AgentResult,
     answer_closed_book,
@@ -123,8 +124,15 @@ async def run_eval(
     finally:
         await wiki.close()
 
+    # Exact (qid, condition) composition — two runs are only comparable if
+    # their suite hashes match (a quarantined question silently changes it).
+    suite_hash = _hash(
+        "\n".join(sorted(f"{q.qid}:{cond}" for q, cond in plan))
+    )
     result = {
-        "meta": build_run_meta(questions, conditions, max_uses, run_meta),
+        "meta": build_run_meta(
+            questions, conditions, max_uses, {**(run_meta or {}), "suite_hash": suite_hash}
+        ),
         "summary": summarize(records, conditions),
         "named_metrics": compute_named_metrics(list(records)),
     }
@@ -148,7 +156,8 @@ def build_run_meta(
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Everything needed to know whether two runs are comparable: the prompt
-    version under test, the frozen judge (hash guards against silent edits —
+    version under test (hashed — catches a SEARCH_SECTION edit without a
+    PROMPT_ID bump), the frozen judge (hash guards against silent edits —
     scores across different judge versions are not comparable), and the
     question sample."""
     return {
@@ -156,14 +165,19 @@ def build_run_meta(
         "agent_model": AGENT_MODEL,
         "prompt_id": PROMPT_ID,
         "prompt_version": SEARCH_SECTION_VERSION,
+        "search_section_hash": _hash(SEARCH_SECTION),
         "judge_model": JUDGE_MODEL,
-        "judge_prompt_hash": hashlib.sha256(JUDGE_SYSTEM.encode()).hexdigest()[:12],
+        "judge_prompt_hash": _hash(JUDGE_SYSTEM),
         "conditions": list(conditions),
         "max_uses": max_uses,
         "n_questions": len(questions),
         "sets": dict(Counter(q.eval_set for q in questions)),
         **(extra or {}),
     }
+
+
+def _hash(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
 def summarize(
