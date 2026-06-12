@@ -48,7 +48,7 @@ Every run logs comparability metadata ([`wikiqa/evaluate.py`](wikiqa/evaluate.py
 
 ## 5. Prompt engineering: hillclimbing
 
-The prompt under iteration is the versioned `SEARCH_SECTION` in [`wikiqa/agent.py`](wikiqa/agent.py) (currently `wikipedia-search-v3`).
+The prompt under iteration is the versioned `SEARCH_SECTION` in [`wikiqa/agent.py`](wikiqa/agent.py) (currently `wikipedia-search-v1`).
 
 - Iterate on a small set, tracking what worked and what didn't. Early gains are big — significant even at small n. Expand once the prompt matures.
 - Keep a held-out set to avoid overfitting.
@@ -131,47 +131,40 @@ The judge prompt is frozen and hashed into run metadata; if it changes, stored t
 
 ### Leaderboard
 
-One row per `SEARCH_SECTION_VERSION`, same suite (20-run dev, seed 0) and judge; comparable only within a suite (the `suite` column / `suite_hash`). The climb restarts from a minimal `v0` floor (earlier v1–v3 explorations are in git history); each later version is measured against it.
+One row per `SEARCH_SECTION_VERSION`, same suite (20-run dev, seed 0) and judge. The climb starts from a minimal `v0` floor on the **validated** suite. (Three earlier runs on the first, defective suite were discarded — see Learnings.)
 
-| Prompt version        | suite      | `e2e_acc`   | `rq1_recall` | `rq2_sim_acc` | `multi_hop_acc` | `memory_conflict_acc` | run |
-| --------------------- | ---------- | ----------- | ------------ | ------------- | --------------- | --------------------- | --- |
-| `wikipedia-search-v0` | pre-rev    | 0.73 (8/11) | 0.82 (9/11)  | 0.78 (7/9)†   | 0.60 (3/5)      | 1.00 (2/2)            | `run_001` |
-| `wikipedia-search-v1` | pre-rev    | 0.82 (9/11) | 0.82 (9/11)  | 0.78 (7/9)†   | 0.60 (3/5)      | 1.00 (2/2)            | `run_002` |
-| `wikipedia-search-v2` | pre-rev    | 0.73 (8/11) | 0.82 (9/11)  | 0.78 (7/9)†   | 0.60 (3/5)      | 1.00 (2/2)            | `run_003` |
-| `wikipedia-search-v1` | **revised**| 0.73 (8/11) | 0.82 (9/11)  | **1.00 (9/9)**| 0.60 (3/5)      | 1.00 (2/2)            | `run_004` |
+| Prompt version        | `e2e_acc`   | `rq1_recall` | `rq2_sim_acc` | `multi_hop_acc` | `memory_conflict_acc` | `search_budget_exhausted` | run |
+| --------------------- | ----------- | ------------ | ------------- | --------------- | --------------------- | ------------------------- | --- |
+| `wikipedia-search-v0` | 0.73 (8/11) | 0.73 (8/11)  | 1.00 (9/9)    | 0.60 (3/5)      | 1.00 (2/2)            | 1/20                      | `run_005` |
+| `wikipedia-search-v1` | 0.73 (8/11) | **0.82 (9/11)** | 1.00 (9/9) | 0.60 (3/5)      | 1.00 (2/2)            | 4/20                      | `run_004` |
 
-† The pre-revision `rq2_sim_acc` 0.78 counted two **false-positive fixtures** (`016`, `026`) as misses; the model was actually right. After the eval-quality revision quarantined them, `rq2_sim_acc` is a clean **1.00** — the model's use-of-evidence was never the problem, the eval was understating it. v0 is the bare floor; v1 adds the comprehensive section; v2 adds a multi-hop bullet (no gain — git history). On the pre-revision suite every stable metric was flat across v0/v1/v2 (only the noisy `031` moved `e2e`); the revision is the first real movement, and it came from fixing the eval. `search_budget_exhausted` is now informative (4/20 runs used all four searches); the old over-cap flag was structurally always 0.
+v0 is the bare floor — "Use the search_wikipedia tool to answer factual questions." v1 adds the comprehensive section (evidence-over-memory, refine-on-miss, lead-then-cite, abstain). On the validated suite v1's gain shows where the prompt should bite: **`rq1_recall` 0.73 → 0.82** (the "refine your query when a search misses" instruction) and it spends more of its budget (`search_budget_exhausted` 4 vs 1, `avg_tool_calls` 2.6 vs 2.3); `e2e`/`rq2`/`multi_hop` match. The `rq1` gap is one question at n=11 — directionally right but seeds are needed to confirm. `rq2_sim_acc` is a clean 1.00 (use-of-evidence is solid once the evidence is actually present), so the open frontier is `multi_hop_acc` (0.60).
 
 What exists today:
 
 - The 80-row candidate pool (40 single + 40 bridge) has been fully burned and triaged into the sets above ([`sets/decisions.jsonl`](sets/decisions.jsonl)). Closed-book leak rate on the pool: 5/40 single, 9/40 bridge — the rest require search. Leaked rows were typically post-cutoff questions whose answer is a stable historical fact (e.g. "first crewed flight beyond LEO since Apollo 17").
-- `rq2_sim_acc` on the pre-quarantine 11-question single-hop set: 8/11 ([`logs/sim_post2026.summary.json`](logs/sim_post2026.summary.json)). All three misses were eval-set defects, not model failures — quarantined. On the surviving 8: 8/8.
-- `search_budget_exhausted` (reframed from the always-0 over-cap flag): 4/20 on the revised suite — most questions are answered with searches to spare.
-- After the eval-quality revision (validity judge + recapture/quarantine), `rq2_sim_acc` is a clean 1.00 and the suite's validity judge passes 0/50.
+- Every fixture passes the LLM validity judge (0/50 unsupported); `rq2_sim_acc` is a clean 1.00.
+- `search_budget_exhausted` (reframed from the always-0 over-cap flag): most questions are answered with searches to spare (v0 1/20, v1 4/20).
 
-### Hillclimbing deep dive
+### Learnings
 
-Three versions, same 20-run dev suite (seed 0), produced **flat** stable metrics — `rq1_recall` 0.82, `rq2_sim_acc` 0.78, `multi_hop_acc` 0.60, `memory_conflict_acc` 1.00 every time. Only `e2e_acc` moved (0.73 → 0.82 → 0.73), and the cause is a single question:
+The first attempt at the leaderboard was thrown out, and the lessons are more valuable than those numbers were:
 
-- **`post2026_031`** ("which team did the Spurs defeat to *reach* the Finals?", gold: OKC Thunder) flips **wrong → right → wrong** across v0/v1/v2. It is single-hop, so v2's multi-hop bullet can't explain it — it's a borderline retrieval/extraction case varying on model and Wikipedia result-list nondeterminism. At n=11 for `e2e_acc`, one flipping question is ±0.09, so **none of the e2e differences are signal.**
+1. **A metric is only as trustworthy as its fixtures — validate them semantically.** The first suite verified retrieval with a substring gold-match, which silently admitted **false-positive fixtures**: `rq2_sim_acc` read 0.78 because gold `32` matched a page number ("p. 32") and gold `Arsenal` matched the *2006* final ("Barcelona ... and Arsenal") — the model was actually right both times. Replacing the substring check with an **LLM fixture-validity judge** ("do these snippets support the gold for *this* question?") flagged 11/58 fixtures, surfaced a gold **factual error** (`post2026_021`: Wikipedia says New Zealand won, not India), and lifted `rq2_sim_acc` to a true **1.00**. Use-of-evidence was never the model's problem; the eval was understating it.
+2. **Don't read signal from a small-n single run.** On the first suite, `e2e_acc` bounced 0.73 → 0.82 → 0.73 across three prompts — entirely one borderline question (`post2026_031`) flipping on model/Wikipedia nondeterminism. At n=11 a single flip is ±0.09. Conclusion: multiple seeds (or larger n) before trusting a delta.
+3. **A metric that can't move tells you nothing.** `max_search_lim_hit` (the model attempted to exceed the stated cap) was structurally always 0 — we tell the model the cap and it obeys. Reframed to **`search_budget_exhausted`** (used all `max_uses` searches), it became informative and even separated v0 from v1.
 
-RCA of the four persistent misses shows three of them are eval-bound, not prompt-bound:
-
-- **`post2026_016`** (gold `32`) and **`post2026_026`** (gold `Arsenal`) are **false-positive fixtures**: the captured snippets don't actually state the answer — "32" matched a page number ("p. 32") and "Arsenal" matched the *2006* final ("Barcelona ... and Arsenal"). The model correctly reported the latest figure present / declined. The fixture builder's gold check is a plain substring match, which admits these (the same defect class already in `quarantine.jsonl`). **True `rq2_sim_acc` on non-defective rows is 7/7.**
-- **`bridge2026_014`** (flagbearer's birth year): the bridge entity (the flagbearer's name) never surfaces from the hop1 article snippets, so the chain can't start live — effectively mis-routed to `tools` when it belongs in `*_sim`.
-- **`bridge2026_038`** (qualifier finalist's nationality): the one genuine model gap — the agent pivots to the women's draw but doesn't complete the entity→attribute chain within the search budget. v2's decomposition bullet was aimed here; it did not move the result, and the entity may not be reliably reachable live either.
-
-**Conclusion:** the suite couldn't resolve prompt quality — its ceiling was held down by eval defects and small n, and its one moving question was noise. So the next move was to improve the *eval*, not the prompt. `v1` was kept as the working prompt (equal on every stable metric, shorter than v2).
+So the next move was to fix the *eval*, not the prompt.
 
 #### Eval-quality revision
 
-The deep dive said the gold check (plain substring) was the root weakness, so it was replaced with an **LLM fixture-validity judge** ([`triage/judge_fixtures.py`](triage/judge_fixtures.py)): given the question, gold, and the exact snippets the simulated agent sees, does the evidence actually support the gold for *this* question? Over the 58 fixtures it flagged 11 unsupported — beyond the two known false positives, mostly **broken bridge chains** (the fixture had the hop2 attribute but never the bridging fact, e.g. "Arsenal is in Islington" without "Arsenal lost the 2026 final"). Each was re-captured with a wider query net and re-judged; what couldn't be recovered was quarantined ([`triage/recapture_invalid.py`](triage/recapture_invalid.py), [`triage/apply_quarantine.py`](triage/apply_quarantine.py)):
+The substring gold check was replaced with the validity judge ([`triage/judge_fixtures.py`](triage/judge_fixtures.py)). Of the 11 fixtures it flagged — beyond the two known false positives, mostly **broken bridge chains** (the hop2 attribute present but never the bridging fact, e.g. "Arsenal is in Islington" without "Arsenal lost the 2026 final") — each was re-captured with a wider query net and re-judged, recovering what it could and quarantining the rest ([`triage/recapture_invalid.py`](triage/recapture_invalid.py), [`triage/apply_quarantine.py`](triage/apply_quarantine.py)):
 
-- **Recovered (3):** `bridge006`, `bridge024`, `post2026_038` — a richer capture surfaced the missing link.
-- **Quarantined (8):** `post2026_014/016/026`, `bridge004/017/026`, `post2026mh_002` — the answer is simply not in the snippet channel. One, **`post2026_021`, was a gold factual error**: the recapture surfaced "New Zealand won the final," contradicting the gold that India won.
+- **Recovered (3):** `bridge006`, `bridge024`, `post2026_038`.
+- **Quarantined (8):** `post2026_014/016/021/026`, `bridge004/017/026`, `post2026mh_002` (`021` was the factual error).
 - `bridge014` re-routed `multi`→`multi_sim` (its bridge entity isn't discoverable from hop1 live).
 
-After the revision the validity judge passes 0/50, and `rq2_sim_acc` rose to a clean 1.00. The `max_search_lim_hit` metric (always 0 — the model obeys the stated cap) was reframed to **`search_budget_exhausted`** (used all `max_uses` searches), which is informative: 4/20 runs on the revised suite. With the eval honest, the open frontier is `multi_hop_acc` (0.60) on genuinely hard bridges, and the small-n noise on `e2e` (`031`) argues for more seeds before the next prompt step.
+The validity judge now passes 0/50, and the leaderboard above is the clean restart. The judge has some run-to-run variance on borderline fixtures, so a future hardening is a majority vote and wiring it into the build as a standing gate; the remaining open frontier is `multi_hop_acc` (0.60) on genuinely hard bridges.
 
 ## Running it
 
