@@ -42,8 +42,12 @@ you acknowledge uncertainty rather than guessing.
 #    factual questions; no stop/quote/citation/evidence-over-memory rules.
 # 1  wikipedia-search-v1: reasonable-effort section — search before answering,
 #    evidence over memory, query refinement, lead-then-cite, abstain on miss.
-PROMPT_ID = 1
-SEARCH_SECTION_VERSION = "wikipedia-search-v1"
+# 2  wikipedia-search-v2: + multi-hop decomposition/persistence bullet. RCA of
+#    v1 showed the residual recall/accuracy misses split into eval defects
+#    (false-positive fixtures) and one real gap: not completing the
+#    entity->attribute chain on bridge questions within the search budget.
+PROMPT_ID = 2
+SEARCH_SECTION_VERSION = "wikipedia-search-v2"
 SEARCH_SECTION = """\
 <wikipedia_search>
 You have a search_wikipedia tool that returns Wikipedia article titles with \
@@ -54,6 +58,11 @@ source of truth in this conversation.
 even when confident: your knowledge may be wrong or outdated.
 - You have a limited number of searches per question. Make each query count, \
 and refine your query when a search misses.
+- Some questions need more than one hop: the question names an entity only \
+indirectly (the player who did X, the team that lost Y), and you must first \
+find that entity, then look up the detail asked about it. Identify and confirm \
+the entity, then search for it by name to get the detail — rather than \
+re-running variations of the same broad query.
 - If search results contradict what you remember, report what the results say.
 - When you answer: lead with a short, direct answer to the question, then \
 support it with verbatim quotes from the search results, naming each article \

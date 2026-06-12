@@ -133,11 +133,13 @@ The judge prompt is frozen and hashed into run metadata; if it changes, stored t
 
 One row per `SEARCH_SECTION_VERSION`, same suite (20-run dev, seed 0) and judge; prompts linked per version. The climb restarts from a minimal `v0` floor (earlier v1–v3 explorations are in git history); each later version is measured against it.
 
-| Prompt version                            | `e2e_acc` | `rq1_recall` | `rq2_sim_acc` | `multi_hop_acc` | `memory_conflict_acc` |
-| ----------------------------------------- | --------- | ------------ | ------------- | --------------- | --------------------- |
-| `wikipedia-search-v0` (baseline, current) | 0.73 (8/11) | 0.82 (9/11) | 0.78 (7/9)  | 0.60 (3/5)      | 1.00 (2/2)            |
+| Prompt version                  | `e2e_acc`   | `rq1_recall` | `rq2_sim_acc` | `multi_hop_acc` | `memory_conflict_acc` | run |
+| ------------------------------- | ----------- | ------------ | ------------- | --------------- | --------------------- | --- |
+| `wikipedia-search-v0`           | 0.73 (8/11) | 0.82 (9/11)  | 0.78 (7/9)    | 0.60 (3/5)      | 1.00 (2/2)            | `run_001` |
+| `wikipedia-search-v1`           | 0.82 (9/11) | 0.82 (9/11)  | 0.78 (7/9)    | 0.60 (3/5)      | 1.00 (2/2)            | `run_002` |
+| `wikipedia-search-v2`           | 0.73 (8/11) | 0.82 (9/11)  | 0.78 (7/9)    | 0.60 (3/5)      | 1.00 (2/2)            | `run_003` |
 
-v0 is the bare floor — "Use the search_wikipedia tool to answer factual questions." It already searches every time (`avg_tool_calls` 2.7, `max_search_lim_hit` 0) and overrides conflicting memory perfectly (`memory_conflict_acc` 1.0). Headroom is in multi-hop (0.60) and recall (0.82). Run `logs/run_001.jsonl`.
+v0 is the bare floor — "Use the search_wikipedia tool to answer factual questions." It already searches every time (`avg_tool_calls` 2.7, `max_search_lim_hit` 0) and overrides conflicting memory perfectly. v1 adds the comprehensive section (evidence-over-memory, refine-on-miss, cite, abstain); v2 adds a multi-hop decomposition bullet. **Every stable metric is flat across all three** — see the deep dive for why the differences are not yet resolvable.
 
 What exists today:
 
@@ -148,7 +150,17 @@ What exists today:
 
 ### Hillclimbing deep dive
 
-TBD — excerpts of Claude's reasoning that motivated each prompt change, plus the insights used to steer the hillclimbing.
+Three versions, same 20-run dev suite (seed 0), produced **flat** stable metrics — `rq1_recall` 0.82, `rq2_sim_acc` 0.78, `multi_hop_acc` 0.60, `memory_conflict_acc` 1.00 every time. Only `e2e_acc` moved (0.73 → 0.82 → 0.73), and the cause is a single question:
+
+- **`post2026_031`** ("which team did the Spurs defeat to *reach* the Finals?", gold: OKC Thunder) flips **wrong → right → wrong** across v0/v1/v2. It is single-hop, so v2's multi-hop bullet can't explain it — it's a borderline retrieval/extraction case varying on model and Wikipedia result-list nondeterminism. At n=11 for `e2e_acc`, one flipping question is ±0.09, so **none of the e2e differences are signal.**
+
+RCA of the four persistent misses shows three of them are eval-bound, not prompt-bound:
+
+- **`post2026_016`** (gold `32`) and **`post2026_026`** (gold `Arsenal`) are **false-positive fixtures**: the captured snippets don't actually state the answer — "32" matched a page number ("p. 32") and "Arsenal" matched the *2006* final ("Barcelona ... and Arsenal"). The model correctly reported the latest figure present / declined. The fixture builder's gold check is a plain substring match, which admits these (the same defect class already in `quarantine.jsonl`). **True `rq2_sim_acc` on non-defective rows is 7/7.**
+- **`bridge2026_014`** (flagbearer's birth year): the bridge entity (the flagbearer's name) never surfaces from the hop1 article snippets, so the chain can't start live — effectively mis-routed to `tools` when it belongs in `*_sim`.
+- **`bridge2026_038`** (qualifier finalist's nationality): the one genuine model gap — the agent pivots to the women's draw but doesn't complete the entity→attribute chain within the search budget. v2's decomposition bullet was aimed here; it did not move the result, and the entity may not be reliably reachable live either.
+
+**Conclusion:** the suite can't currently resolve prompt quality — its ceiling is held down by eval defects and small n, and its one moving question is noise. The right next move is to improve the *eval*, not the prompt: quarantine `016`/`026`, re-route `014` to `*_sim`, strengthen the gold check beyond substring, then expand n and run multiple seeds for a noise floor. (The suite was frozen for this v0–v2 climb, so these fixes are deferred to the next suite revision rather than applied mid-comparison.) `v1` is kept as the working prompt: equal on every stable metric and a reasonable, complete section; `v2`'s extra bullet earned nothing measurable.
 
 ## Running it
 
