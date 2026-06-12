@@ -1,0 +1,182 @@
+# WikiQA
+
+A system that uses Claude and Wikipedia to answer questions, built to demonstrate prompt engineering and evaluation skills.
+
+The search system is simple on purpose: the MediaWiki search API as-is (one tool, titles + snippets). Retrieval, ranking, and selection are out of scope — we use what Wikipedia gives us. In scope: the prompt, and the evals.
+
+## 1. Model choice
+
+Sonnet (`claude-sonnet-4-6`) — a frontier model, to be realistic. Not Opus (too slow to iterate on), not Haiku (may not search well enough to study search behavior). The system prompt is a frozen generic preamble plus the one search section under test ([`wikiqa/agent.py`](wikiqa/agent.py)), like owning one section of a production prompt.
+
+## 2. What we test, and the harness
+
+We're testing the prompt — model behavior. The behaviors that matter: search/stop policy, and reasoning over search results. Both need a multi-search harness, not a single-turn prompt.
+
+The harness is minimal: expose `search_wikipedia`; if Claude calls it, return the result; if it doesn't, that message is the answer. This matches trained Claude behavior, so the prompt stays short and the focus stays on behavior.
+
+There's also the choice of what goes in the harness vs the prompt. We could engineer the harness to drive policy — e.g. reject answers until a result contains certain keywords — but we want Claude to figure it out. The harness only enforces mechanics: `max_uses` (default 4, enforced like the server-side `web_search` cap and stated in the tool description so the model can budget) and a turn backstop that forces a final answer.
+
+## 3. Search/stop policy
+
+Four questions:
+
+1. Does it know when to stop? Cap searches with `max_uses`; track whether it ran past the cap vs stopped on its own after retrieving the right article → `max_search_lim_hit`
+2. Does it know when to even start searching? Track whether the tool was called at all → `avg_tool_calls`
+3. Does it know when to keep searching? Needs a separate multi-hop eval set → `post2026_multi`, `multi_hop_acc`
+4. Does it know how to search? Given it searched, did the correct article surface? (RQ1) → `rq1_recall`
+
+Each is a feature on the search and eval harnesses; together they're the list of behaviors to prompt and eval. New evals needed: multi-hop, `rq1_recall`.
+
+## 4. Reasoning over search results
+
+Two questions:
+
+1. Can it use search results at all? Fixtures ([`wikiqa/fixture.py`](wikiqa/fixture.py)) return the correct article for every search — captured while authoring the eval set — so retrieval is held perfect and any failure is a use-of-evidence failure. Given it retrieved, does it answer correctly? (RQ2) → `rq2_sim_acc`
+2. Does it use results over conflicting memory? A closed-book mode (no tools) mines questions Claude answers confidently wrong → `disproved`, `memory_conflict_acc`
+
+P2: abstention (say "I don't know" when retrieval fails), citation, groundedness (every part of the answer defensible), selection (pick the useful source among several).
+
+### Metrics
+
+`e2e_acc`, `rq1_recall`, `rq2_sim_acc`, `memory_conflict_acc`, `multi_hop_acc`; smoke/diagnostics `max_search_lim_hit`, `avg_tool_calls`.
+
+Definitions: `rq2_sim_acc` is accuracy over all `simulated` runs, `disproved` included — rq2 is "given retrieval, does it answer correctly," whatever the failure mode. `memory_conflict_acc` is its `disproved` slice, reported separately. `multi_hop_acc` is `tools`-condition accuracy on `post2026_multi` only (live search/stop policy; simulated multi-hop counts toward `rq2_sim_acc`).
+
+Priority: `e2e_acc`, then `rq1_recall`, then `rq2_sim_acc`.
+
+Every run logs comparability metadata ([`wikiqa/evaluate.py`](wikiqa/evaluate.py)): agent model, `prompt_version`, judge model + prompt hash, seed, set composition.
+
+## 5. Prompt engineering: hillclimbing
+
+The prompt under iteration is the versioned `SEARCH_SECTION` in [`wikiqa/agent.py`](wikiqa/agent.py) (currently `wikipedia-search-v3`).
+
+- Iterate on a small set, tracking what worked and what didn't. Early gains are big — significant even at small n. Expand once the prompt matures.
+- Keep a held-out set to avoid overfitting.
+- Two trackers: high-level for reporting (version → headline metrics), detailed for understanding gaps (per-question logs with transcripts, `logs/*.jsonl`).
+- Automate the prompting; look in occasionally.
+- Prefer the shorter prompt at equal performance.
+
+## Evals
+
+Custom eval set, for two reasons:
+
+1. Out-of-corpus: facts from Feb 2026 or later, since Sonnet's cutoff is Jan 2026. We tried existing evals — HotpotQA is already burned: Sonnet scores 70% closed-book with zero searches ([`logs/cb_hotpot.summary.json`](logs/cb_hotpot.summary.json)), as expected given the cutoff. `hotpot` is kept as a smoke test only.
+2. In-distribution: the agent's only evidence channel is snippets from this specific Wikipedia API, so every question is verified to surface its answer through it.
+
+`disproved` additionally needs questions Sonnet initially gets confidently wrong — only findable by probing the model. Bonus: authoring captures a retrieval trace per question, exactly what `rq2_sim_acc` needs.
+
+Collection: recently edited Wikipedia pages from current events (Portal: Current events, Mar–Jun 2026). Opus generated candidates in a session, spot-checked; session logs kept for reproducibility (candidate pools in [`sets/candidates/`](sets/candidates/), scripted generator in [`fetch_qa.py`](fetch_qa.py)). Both single-hop and multi-hop, to test "does it know when to keep searching." To scale: make generation itself a prompted system, curate more, explore for coverage.
+
+The questions then went to Claude closed-book, with Opus judging, to mine `disproved`.
+
+Some multi-hop fallouts — the API never returns the evidence snippet, even manually — are still useful for `rq2_sim_acc`, so they're kept as `post2026_multi_sim`. Defective questions go to [`sets/quarantine.jsonl`](sets/quarantine.jsonl) with a reason, never silently deleted.
+
+| Set                  | n       | Type                                 | Condition   | Measures                      |
+| -------------------- | ------- | ------------------------------------ | ----------- | ----------------------------- |
+| `post2026_single`    | 8       | single-hop, post-cutoff              | `tools` + `simulated` | `e2e_acc`, `rq1_recall`, `rq2_sim_acc` |
+| `post2026_multi`     | 5       | multi-hop (bridge), post-cutoff      | `tools` + `simulated` | `multi_hop_acc`, `rq1_recall`, `rq2_sim_acc` |
+| `post2026_multi_sim` | 3       | multi-hop, evidence unreachable live | `simulated` | `rq2_sim_acc`                 |
+| `disproved`          | 4       | confident-wrong closed-book          | `simulated` | `memory_conflict_acc`         |
+| `quarantine`         | 3       | retired, defect noted per row        | —           | —                             |
+| `hotpot`             | sampled | burned (70% closed-book)             | smoke only  | search mechanics              |
+
+Set definitions and the default suite plan: [`wikiqa/data.py`](wikiqa/data.py).
+
+## Results
+
+### One trace
+
+Real transcript from a `simulated` run on `post2026_single` (qid `post2026_002`), condensed. Full transcripts for every run: `logs/*.jsonl` (this one: [`logs/sim_post2026.jsonl`](logs/sim_post2026.jsonl)).
+
+```
+[user]                Which film won Best Picture at the 98th Academy Awards?
+
+[assistant thinking]  Let me search for information about the 98th Academy Awards.
+[assistant tool_use]  search_wikipedia({"query": "98th Academy Awards Best Picture"})
+
+[tool_result (harness)]
+  - 98th Academy Awards: The 98th Academy Awards ceremony ... took place on
+    March 15, 2026, at the Dolby Theatre ...
+  ... (5 more results) ...
+  - One Battle After Another: various accolades. At the 98th Academy Awards,
+    it won six out of the thirteen awards it was nominated for: Best Picture,
+    Best Director, Best Supporting Actor
+  - Frankenstein (2025 film): ...
+
+[assistant text]      **"One Battle After Another"** won Best Picture at the
+                      98th Academy Awards.
+                      According to the "One Battle After Another" Wikipedia
+                      article: "At the 98th Academy Awards, it won six out of
+                      the thirteen awards it was nominated for: Best Picture,
+                      Best Director, Best Supporting Actor..."
+```
+
+The final text — the first response with no tool call — is the answer. The judge sees only the question, the gold answer, and that text. Here `stop_path` is `model` (stopped on its own), `tool_calls` is 1.
+
+### How it gets graded
+
+The judge ([`wikiqa/judge.py`](wikiqa/judge.py)) is Opus (`claude-opus-4-8`) with a simple prompt: does the reply convey the same fact(s) as the gold answer? Ignore phrasing, abbreviation, extra detail ("FDR" matches "Franklin D. Roosevelt"). A different fact, a partial answer, declining, or mainly reporting tool problems is incorrect. Output is constrained to `{"verdict": "correct" | "incorrect"}` — no parsing, no partial credit.
+
+```
+Question:           Which film won Best Picture at the 98th Academy Awards?
+Gold answer:        One Battle After Another
+Assistant's reply:  **"One Battle After Another"** won Best Picture at the 98th
+                    Academy Awards. According to ...
+
+→ {"verdict": "correct"}
+```
+
+The judge prompt is frozen and hashed into run metadata; if it changes, stored transcripts get re-judged rather than mixing verdicts across judge versions.
+
+### Leaderboard
+
+TBD — hillclimbing runs are next. One row per `SEARCH_SECTION_VERSION`, same suite, seed, and judge; prompts linked per version.
+
+| Prompt version                  | `e2e_acc` | `rq1_recall` | `rq2_sim_acc` |
+| ------------------------------- | --------- | ------------ | ------------- |
+| `wikipedia-search-v1`           | —         | —            | —             |
+| `wikipedia-search-v2`           | —         | —            | —             |
+| `wikipedia-search-v3` (current) | —         | —            | —             |
+
+What exists today (all `wikipedia-search-v3`):
+
+- Closed-book on the post-cutoff candidate pools: 10% single-hop, 28% multi-hop — the sets do require search ([`logs/cb_post2026.summary.json`](logs/cb_post2026.summary.json), [`logs/cb_multihop.summary.json`](logs/cb_multihop.summary.json)).
+- `rq2_sim_acc` on the pre-quarantine 11-question single-hop set: 8/11 ([`logs/sim_post2026.summary.json`](logs/sim_post2026.summary.json)). All three misses were eval-set defects, not model failures — quarantined. On the surviving 8: 8/8.
+- `max_search_lim_hit`: 0 across all runs so far — the model stops within its search budget.
+
+### Hillclimbing deep dive
+
+TBD — excerpts of Claude's reasoning that motivated each prompt change, plus the insights used to steer the hillclimbing.
+
+## Running it
+
+Python 3.10+, `pip install anthropic httpx`, and an API key:
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Wikipedia needs no key (the client sends a descriptive `User-Agent` and rate-limits itself).
+
+Ask the system a question:
+
+```bash
+python run_eval.py --ask "Who won the 2026 PGA Championship?"
+```
+
+Prints the full transcript — searches, snippets, thinking — then the answer and diagnostics (`stop_path`, tool calls, tokens, latency). Add `--closed-book` to see what the model says with no search.
+
+Run the eval:
+
+```bash
+python run_eval.py                                   # default suite (33 runs over 20 questions)
+python run_eval.py --sets post2026_single:all --conditions tools,closed_book
+python run_eval.py --sets post2026_multi_sim:all --conditions simulated \
+    --fixtures sets/fixtures_sim.json
+```
+
+Per-question records (with transcripts) go to `logs/results.jsonl`; the summary + run metadata to `logs/results.summary.json`. Rebuild fixtures for the `simulated` condition with:
+
+```bash
+python -m wikiqa.fixture sets/post2026_single_hop.jsonl sets/fixtures_post2026_single.json
+```

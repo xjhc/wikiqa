@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "timestamp": "2026-06-12T04:04:54+00:00",
+    "agent_model": "claude-sonnet-4-6",
+    "prompt_version": "wikipedia-search-v3",
+    "judge_model": "claude-opus-4-8",
+    "judge_prompt_hash": "53a2cd3e1a52",
+    "conditions": [
+      "closed_book"
+    ],
+    "max_uses": 4,
+    "n_questions": 25,
+    "sets": {
+      "post2026_multihop_samples": 5,
+      "post2026_bridge_samples": 20
+    },
+    "seed": 0,
+    "sets_spec": "sets/candidates/post2026_multihop_samples.jsonl:all,sets/candidates/post2026_bridge_samples.jsonl:all"
+  },
+  "summary": {
+    "closed_book": {
+      "n": 25,
+      "accuracy": 0.28,
+      "verdicts": {
+        "correct": 7,
+        "incorrect": 18,
+        "judge_error": 0
+      },
+      "forced_stops": 0,
+      "errors": 0,
+      "avg_tool_calls": 0.0,
+      "avg_input_tokens": 69.6,
+      "avg_output_tokens": 56.6,
+      "avg_cache_read_tokens": 0.0,
+      "avg_latency_s": 2.6,
+      "by_set": {
+        "post2026_bridge_samples": {
+          "n": 20,
+          "accuracy": 0.25,
+          "verdicts": {
+            "correct": 5,
+            "incorrect": 15,
+            "judge_error": 0
+          },
+          "forced_stops": 0,
+          "errors": 0,
+          "avg_tool_calls": 0.0,
+          "avg_input_tokens": 70.0,
+          "avg_output_tokens": 60.0,
+          "avg_cache_read_tokens": 0.0,
+          "avg_latency_s": 2.5
+        },
+        "post2026_multihop_samples": {
+          "n": 5,
+          "accuracy": 0.4,
+          "verdicts": {
+            "correct": 2,
+            "incorrect": 3,
+            "judge_error": 0
+          },
+          "forced_stops": 0,
+          "errors": 0,
+          "avg_tool_calls": 0.0,
+          "avg_input_tokens": 68.0,
+          "avg_output_tokens": 43.0,
+          "avg_cache_read_tokens": 0.0,
+          "avg_latency_s": 3.2
+        }
+      }
+    }
+  }
+}

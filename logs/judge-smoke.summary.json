@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "timestamp": "2026-06-12T03:04:34+00:00",
+    "agent_model": "claude-sonnet-4-6",
+    "prompt_version": "wikipedia-search-v3",
+    "judge_model": "claude-opus-4-8",
+    "judge_prompt_hash": "ca76ae06be26",
+    "conditions": [
+      "tools",
+      "closed_book"
+    ],
+    "max_uses": 4,
+    "n_questions": 2,
+    "sets": {
+      "hotpot": 2
+    },
+    "seed": 0,
+    "sets_spec": "hotpot"
+  },
+  "summary": {
+    "tools": {
+      "n": 2,
+      "accuracy": 1.0,
+      "verdicts": {
+        "correct": 2,
+        "incorrect": 0,
+        "judge_error": 0
+      },
+      "forced_stops": 0,
+      "errors": 0,
+      "avg_tool_calls": 3.0,
+      "avg_input_tokens": 3344.5,
+      "avg_output_tokens": 863.0,
+      "avg_cache_read_tokens": 0.0,
+      "avg_latency_s": 68.4
+    },
+    "closed_book": {
+      "n": 2,
+      "accuracy": 1.0,
+      "verdicts": {
+        "correct": 2,
+        "incorrect": 0,
+        "judge_error": 0
+      },
+      "forced_stops": 0,
+      "errors": 0,
+      "avg_tool_calls": 0.0,
+      "avg_input_tokens": 76.0,
+      "avg_output_tokens": 124.0,
+      "avg_cache_read_tokens": 0.0,
+      "avg_latency_s": 6.1
+    }
+  }
+}

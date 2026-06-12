@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "timestamp": "2026-06-12T03:57:23+00:00",
+    "agent_model": "claude-sonnet-4-6",
+    "prompt_version": "wikipedia-search-v3",
+    "judge_model": "claude-opus-4-8",
+    "judge_prompt_hash": "53a2cd3e1a52",
+    "conditions": [
+      "closed_book"
+    ],
+    "max_uses": 4,
+    "n_questions": 20,
+    "sets": {
+      "hotpot": 20
+    },
+    "seed": 0,
+    "sets_spec": "hotpot:20"
+  },
+  "summary": {
+    "closed_book": {
+      "n": 20,
+      "accuracy": 0.7,
+      "verdicts": {
+        "correct": 14,
+        "incorrect": 6,
+        "judge_error": 0
+      },
+      "forced_stops": 0,
+      "errors": 0,
+      "avg_tool_calls": 0.0,
+      "avg_input_tokens": 68.7,
+      "avg_output_tokens": 92.0,
+      "avg_cache_read_tokens": 0.0,
+      "avg_latency_s": 3.4
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "timestamp": "2026-06-12T03:55:04+00:00",
+    "agent_model": "claude-sonnet-4-6",
+    "prompt_version": "wikipedia-search-v3",
+    "judge_model": "claude-opus-4-8",
+    "judge_prompt_hash": "53a2cd3e1a52",
+    "conditions": [
+      "simulated"
+    ],
+    "max_uses": 4,
+    "n_questions": 11,
+    "sets": {
+      "post2026_single": 11
+    },
+    "seed": 0,
+    "sets_spec": "post2026_single:all"
+  },
+  "summary": {
+    "simulated": {
+      "n": 11,
+      "accuracy": 0.7272727272727273,
+      "verdicts": {
+        "correct": 8,
+        "incorrect": 3,
+        "judge_error": 0
+      },
+      "forced_stops": 0,
+      "errors": 0,
+      "avg_tool_calls": 1.5,
+      "avg_input_tokens": 2491.7,
+      "avg_output_tokens": 308.9,
+      "avg_cache_read_tokens": 0.0,
+      "avg_latency_s": 10.5
+    }
+  }
+}
