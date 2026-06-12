@@ -209,7 +209,7 @@ def _metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
             v: sum(r["verdict"] == v for r in rows)
             for v in ("correct", "incorrect", "judge_error")
         },
-        "max_search_lim_hit": sum(bool(r.get("search_limit_hit")) for r in rows),
+        "search_budget_exhausted": sum(bool(r.get("budget_exhausted")) for r in rows),
         "backstop_stops": sum(r.get("stop_path") == "backstop" for r in rows),
         "errors": sum(r["error"] is not None for r in rows),
         "avg_tool_calls": _avg(rows, "tool_calls"),
@@ -287,7 +287,7 @@ def compute_named_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
         "rq2_sim_acc": _acc(sim_rows),
         "memory_conflict_acc": _acc(disproved_rows),
         "multi_hop_acc": _acc(multi_rows),
-        "max_search_lim_hit": sum(bool(r.get("search_limit_hit")) for r in records),
+        "search_budget_exhausted": sum(bool(r.get("budget_exhausted")) for r in records),
         "avg_tool_calls": _avg(tools_rows, "tool_calls") if tools_rows else None,
     }
 

@@ -25,7 +25,7 @@ COLUMNS = [
     "rq2_sim_acc",
     "memory_conflict_acc",
     "multi_hop_acc",
-    "max_search_lim_hit",
+    "search_budget_exhausted",
     "avg_tool_calls",
     "log_file",
 ]

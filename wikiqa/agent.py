@@ -10,8 +10,10 @@ Harness parameters:
   Enforced the same way as the server-side web_search tool's ``max_uses`` —
   calls beyond the cap return an error tool result and the model answers with
   the evidence it has. The cap is also stated in the tool description so the
-  model can budget. Over-cap attempts are tracked (``search_limit_hit``):
-  they mean the model failed to stop within its stated budget.
+  model can budget. We track whether the model used its entire budget
+  (``budget_exhausted``: searches_used reached max_uses) — a meaningful "did
+  it need all its searches" signal, unlike an over-cap flag, which never fires
+  because the model obeys the stated cap.
 """
 
 from __future__ import annotations
@@ -111,9 +113,12 @@ class AgentResult:
     # How the run ended: "model" (agent chose to answer) or "backstop" (turn
     # backstop exhausted, reply forced with tool_choice "none").
     stop_path: str = ""
-    # True if the model attempted a search beyond the max_uses cap — i.e. it
-    # failed to stop within its stated budget.
-    search_limit_hit: bool = False
+    # True if the model used its entire search budget (searches_used reached
+    # max_uses). Reframed from the old "attempted to exceed the cap" flag, which
+    # was structurally always False: the cap is stated in the tool description
+    # and the model obeys it, so it never tries to go over. Budget-exhausted is
+    # the meaningful signal — how often the question consumed all the searches.
+    budget_exhausted: bool = False
     # Complete conversation: every user, assistant (text/thinking/tool_use),
     # and tool_result turn, in API wire format. Single source of truth for
     # review, judging, and groundedness checks.
@@ -194,7 +199,9 @@ async def answer_with_tools(
         tool_results = []
         for tu in tool_uses:
             if searches_used >= max_uses:
-                result.search_limit_hit = True
+                # Harness backstop: the model is told the cap and obeys it, so
+                # this rarely fires; if it does, return an error result rather
+                # than another search. (budget_exhausted is computed below.)
                 out = (
                     f"Error: search limit reached ({max_uses} searches per "
                     "question). Answer now based on the evidence you have."
@@ -236,6 +243,7 @@ async def answer_with_tools(
         if result.answer is None:
             result.error = f"Empty backstop response (stop_reason={response.stop_reason})"
 
+    result.budget_exhausted = searches_used >= max_uses
     result.transcript = _serialize_transcript(messages)
     result.latency_s = time.monotonic() - start
     return result

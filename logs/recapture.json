@@ -1,0 +1,28 @@
+{
+  "bridge2026_014": {
+    "status": "fixed",
+    "queries": [
+      "Norway at the 2026 Winter Olympics 1996",
+      "Johannes Høsflot Klæbo 1996",
+      "Norway at the 2026 Winter Olympics Johannes Høsflot Klæbo",
+      "Norway at the 2026 Winter Olympics result winner",
+      "In which year was Norway's closing ceremony flagbearer at the 2026 Winter Olympics born?",
+      "Johannes Høsflot Klæbo",
+      "Norway at the 2026 Winter Olympics"
+    ],
+    "why": "Snippets state Norway's closing ceremony flagbearers were Johannes Høsflot Klæbo and Aurora Grinden Løvås, and that Klæbo was born 22 October 1996, supporting t"
+  },
+  "bridge2026_021": {
+    "status": "fixed",
+    "queries": [
+      "2026 Indianapolis 500 Swedish",
+      "Felix Rosenqvist Swedish",
+      "2026 Indianapolis 500 Felix Rosenqvist",
+      "2026 Indianapolis 500 result winner",
+      "What nationality is the winner of the 2026 Indianapolis 500?",
+      "Felix Rosenqvist",
+      "2026 Indianapolis 500"
+    ],
+    "why": "Multiple snippets confirm Felix Rosenqvist won the 2026 Indianapolis 500 and that he is Swedish, including 'the most recent winner is Swedish racer Felix Rosenq"
+  }
+}

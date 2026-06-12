@@ -131,7 +131,7 @@ def main() -> None:
     print(f"  rq2_sim_acc:         {nm.get('rq2_sim_acc')}")
     print(f"  memory_conflict_acc: {nm.get('memory_conflict_acc')}")
     print(f"  multi_hop_acc:       {nm.get('multi_hop_acc')}")
-    print(f"  max_search_lim_hit:  {nm.get('max_search_lim_hit')}")
+    print(f"  search_budget_exhausted: {nm.get('search_budget_exhausted')}")
     print(f"  avg_tool_calls:      {nm.get('avg_tool_calls')}")
     print()
 
@@ -151,7 +151,7 @@ def main() -> None:
             **{k: nm.get(k, "") for k in (
                 "e2e_acc", "rq1_recall", "rq2_sim_acc",
                 "memory_conflict_acc", "multi_hop_acc",
-                "max_search_lim_hit", "avg_tool_calls",
+                "search_budget_exhausted", "avg_tool_calls",
             )},
             "log_file": args.out,
         },
