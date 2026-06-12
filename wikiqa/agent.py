@@ -38,27 +38,15 @@ you acknowledge uncertainty rather than guessing.
 
 # The section we own and iterate on. Version every change.
 # Prompt version history — bump PROMPT_ID + add a line here on every change:
-# 1  placeholder (pre-versioning)
-# 2  placeholder (pre-versioning)
-# 3  wikipedia-search-v3: quote format, citation instructions (current)
-PROMPT_ID = 3
-SEARCH_SECTION_VERSION = "wikipedia-search-v3"
+# 0  wikipedia-search-v0: minimal floor — name the tool and say to use it for
+#    factual questions; no stop/quote/citation/evidence-over-memory rules. The
+#    hillclimb starts here so each later addition is measured against the floor.
+#    (Earlier v1–v3 explorations live in git history before this restart.)
+PROMPT_ID = 0
+SEARCH_SECTION_VERSION = "wikipedia-search-v0"
 SEARCH_SECTION = """\
 <wikipedia_search>
-You have a search_wikipedia tool that returns Wikipedia article titles with \
-short snippets. For factual questions, these search results are your only \
-source of truth in this conversation.
-
-- Before answering a factual question, search. Never answer from memory, \
-even when confident: your knowledge may be wrong or outdated.
-- You have a limited number of searches per question. Make each query count, \
-and refine your query when a search misses.
-- If search results contradict what you remember, report what the results say.
-- When you answer: lead with a short, direct answer to the question, then \
-support it with verbatim quotes from the search results, naming each article \
-(According to "Article title": "...").
-- If the search results do not contain the needed information, say so plainly \
-rather than guessing. If tool errors prevented retrieval, report that instead.
+Use the search_wikipedia tool to answer factual questions.
 </wikipedia_search>
 """
 

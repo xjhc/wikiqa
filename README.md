@@ -81,7 +81,7 @@ The two primary strata (`post2026_single`, `post2026_multi`) carry a `dev`/`held
 | `quarantine`         | 9            | retired, defect noted per row        | —           | —                             |
 | `hotpot`             | sampled      | burned (70% closed-book)             | smoke only  | search mechanics              |
 
-Set definitions and the default suite plan: [`wikiqa/data.py`](wikiqa/data.py). The default suite is 60 runs over 44 dev/diagnostic questions.
+Set definitions and the default suite plan: [`wikiqa/data.py`](wikiqa/data.py). The default is a compact **20-run** iteration suite over the dev partition, one condition per stratum: `post2026_single`:6 and `post2026_multi`:5 under `tools` (e2e / rq1 / multi_hop), and `post2026_single_sim`:4 / `post2026_multi_sim`:3 / `disproved`:2 under `simulated` (rq2 / memory_conflict). Fixed-seed samples keep it comparable across prompt versions. Run the live sets under `simulated`, or any set in full, via explicit `--sets`/`--conditions`.
 
 ## Results
 
@@ -131,20 +131,20 @@ The judge prompt is frozen and hashed into run metadata; if it changes, stored t
 
 ### Leaderboard
 
-TBD — hillclimbing runs are next. One row per `SEARCH_SECTION_VERSION`, same suite, seed, and judge; prompts linked per version.
+One row per `SEARCH_SECTION_VERSION`, same suite (20-run dev, seed 0) and judge; prompts linked per version. The climb restarts from a minimal `v0` floor (earlier v1–v3 explorations are in git history); each later version is measured against it.
 
-| Prompt version                  | `e2e_acc` | `rq1_recall` | `rq2_sim_acc` |
-| ------------------------------- | --------- | ------------ | ------------- |
-| `wikipedia-search-v1`           | —         | —            | —             |
-| `wikipedia-search-v2`           | —         | —            | —             |
-| `wikipedia-search-v3` (current) | —         | —            | —             |
+| Prompt version                            | `e2e_acc` | `rq1_recall` | `rq2_sim_acc` | `multi_hop_acc` | `memory_conflict_acc` |
+| ----------------------------------------- | --------- | ------------ | ------------- | --------------- | --------------------- |
+| `wikipedia-search-v0` (baseline, current) | 0.73 (8/11) | 0.82 (9/11) | 0.78 (7/9)  | 0.60 (3/5)      | 1.00 (2/2)            |
 
-What exists today (all `wikipedia-search-v3`):
+v0 is the bare floor — "Use the search_wikipedia tool to answer factual questions." It already searches every time (`avg_tool_calls` 2.7, `max_search_lim_hit` 0) and overrides conflicting memory perfectly (`memory_conflict_acc` 1.0). Headroom is in multi-hop (0.60) and recall (0.82). Run `logs/run_001.jsonl`.
+
+What exists today:
 
 - The 80-row candidate pool (40 single + 40 bridge) has been fully burned and triaged into the sets above ([`sets/decisions.jsonl`](sets/decisions.jsonl)). Closed-book leak rate on the pool: 5/40 single, 9/40 bridge — the rest require search. Leaked rows were typically post-cutoff questions whose answer is a stable historical fact (e.g. "first crewed flight beyond LEO since Apollo 17").
 - `rq2_sim_acc` on the pre-quarantine 11-question single-hop set: 8/11 ([`logs/sim_post2026.summary.json`](logs/sim_post2026.summary.json)). All three misses were eval-set defects, not model failures — quarantined. On the surviving 8: 8/8.
 - `max_search_lim_hit`: 0 across all runs so far — the model stops within its search budget.
-- The v3 baseline over the finalized dev suite is the next run (the hillclimb starting point).
+- The `v0` baseline over the finalized dev suite is the hillclimb starting point (running now).
 
 ### Hillclimbing deep dive
 

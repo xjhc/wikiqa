@@ -185,21 +185,21 @@ EVAL_SETS: dict[str, Loader] = {
     "disproved": _jsonl_loader(SETS_DIR / "disproved_facts.jsonl", "disproved"),
 }
 
-# The default suite runs the DEV partition of each primary stratum, stratified
-# by eval type. post2026_single and post2026_multi each run under both
-# conditions: tools (e2e/rq1) and simulated (rq2). The *_sim and disproved
-# slices are simulated-only. The held-out partitions are excluded (reserved to
-# detect overfitting). hotpot excluded as burned. Requires fixtures_sim.json to
-# cover all simulated qids — build/extend with:
+# The default suite: a compact 20-run iteration suite over the DEV partition,
+# one condition per stratum. The live sets run under `tools` (e2e/rq1, and
+# multi_hop for the bridge set — the priority metrics); the *_sim and disproved
+# slices run `simulated` (rq2/memory_conflict, their only condition). Fixed-seed
+# samples keep it comparable across prompt versions. Held-out partitions are
+# excluded (reserved to detect overfitting); hotpot excluded as burned. Requires
+# fixtures_sim.json to cover the sampled simulated qids — build/extend with:
 #   python -m wikiqa.fixture <set> <out> --merge
+# To run the full sets instead, pass --sets/--conditions explicitly.
 DEFAULT_SUITE_PLAN: list[tuple[str, str]] = [
-    ("post2026_single:all", "tools"),         # e2e + rq1, single-hop dev (7)
-    ("post2026_single:all", "simulated"),     # rq2, single-hop dev (7)
-    ("post2026_multi:all", "tools"),          # e2e + rq1, multi-hop dev (9)
-    ("post2026_multi:all", "simulated"),      # rq2, multi-hop dev (9)
-    ("post2026_single_sim:all", "simulated"), # rq2, single-hop unreachable-live (12)
-    ("post2026_multi_sim:all", "simulated"),  # rq2, multi-hop unreachable-live (10)
-    ("disproved:all", "simulated"),           # rq2 + memory conflict (6)
+    ("post2026_single:6", "tools"),          # e2e + rq1, single-hop (6)
+    ("post2026_multi:5", "tools"),           # e2e + rq1 + multi_hop, bridge (5)
+    ("post2026_single_sim:4", "simulated"),  # rq2, single-hop unreachable-live (4)
+    ("post2026_multi_sim:3", "simulated"),   # rq2, multi-hop unreachable-live (3)
+    ("disproved:2", "simulated"),            # rq2 + memory conflict (2)
 ]
 DEFAULT_SUITE = ",".join(spec for spec, _ in DEFAULT_SUITE_PLAN)
 DEFAULT_FIXTURES = SETS_DIR / "fixtures_sim.json"

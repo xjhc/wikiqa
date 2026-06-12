@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "timestamp": "2026-06-12T21:29:10+00:00",
+    "agent_model": "claude-sonnet-4-6",
+    "prompt_id": 0,
+    "prompt_version": "wikipedia-search-v0",
+    "search_section_hash": "654c943a295f",
+    "judge_model": "claude-opus-4-8",
+    "judge_prompt_hash": "714e9796caab",
+    "conditions": [
+      "tools",
+      "simulated"
+    ],
+    "max_uses": 4,
+    "n_questions": 20,
+    "sets": {
+      "post2026_single": 6,
+      "post2026_multi": 5,
+      "post2026_single_sim": 4,
+      "post2026_multi_sim": 3,
+      "disproved": 2
+    },
+    "seed": 0,
+    "sets_spec": "default-suite",
+    "suite_hash": "f05183155c77"
+  },
+  "summary": {
+    "tools": {
+      "n": 11,
+      "accuracy": 0.7272727272727273,
+      "verdicts": {
+        "correct": 8,
+        "incorrect": 3,
+        "judge_error": 0
+      },
+      "max_search_lim_hit": 0,
+      "backstop_stops": 0,
+      "errors": 0,
+      "avg_tool_calls": 2.7,
+      "avg_input_tokens": 3187.5,
+      "avg_output_tokens": 669.5,
+      "avg_cache_read_tokens": 543.9,
+      "avg_latency_s": 36.0,
+      "by_set": {
+        "post2026_multi": {
+          "n": 5,
+          "accuracy": 0.6,
+          "verdicts": {
+            "correct": 3,
+            "incorrect": 2,
+            "judge_error": 0
+          },
+          "max_search_lim_hit": 0,
+          "backstop_stops": 0,
+          "errors": 0,
+          "avg_tool_calls": 3.0,
+          "avg_input_tokens": 3466.0,
+          "avg_output_tokens": 965.2,
+          "avg_cache_read_tokens": 502.4,
+          "avg_latency_s": 60.8
+        },
+        "post2026_single": {
+          "n": 6,
+          "accuracy": 0.8333333333333334,
+          "verdicts": {
+            "correct": 5,
+            "incorrect": 1,
+            "judge_error": 0
+          },
+          "max_search_lim_hit": 0,
+          "backstop_stops": 0,
+          "errors": 0,
+          "avg_tool_calls": 2.5,
+          "avg_input_tokens": 2955.3,
+          "avg_output_tokens": 423.0,
+          "avg_cache_read_tokens": 578.5,
+          "avg_latency_s": 15.3
+        }
+      }
+    },
+    "simulated": {
+      "n": 9,
+      "accuracy": 0.7777777777777778,
+      "verdicts": {
+        "correct": 7,
+        "incorrect": 2,
+        "judge_error": 0
+      },
+      "max_search_lim_hit": 0,
+      "backstop_stops": 0,
+      "errors": 0,
+      "avg_tool_calls": 1.6,
+      "avg_input_tokens": 2545.1,
+      "avg_output_tokens": 354.4,
+      "avg_cache_read_tokens": 0.0,
+      "avg_latency_s": 7.7,
+      "by_set": {
+        "disproved": {
+          "n": 2,
+          "accuracy": 1.0,
+          "verdicts": {
+            "correct": 2,
+            "incorrect": 0,
+            "judge_error": 0
+          },
+          "max_search_lim_hit": 0,
+          "backstop_stops": 0,
+          "errors": 0,
+          "avg_tool_calls": 1.0,
+          "avg_input_tokens": 2053.5,
+          "avg_output_tokens": 222.0,
+          "avg_cache_read_tokens": 0.0,
+          "avg_latency_s": 4.9
+        },
+        "post2026_multi_sim": {
+          "n": 3,
+          "accuracy": 1.0,
+          "verdicts": {
+            "correct": 3,
+            "incorrect": 0,
+            "judge_error": 0
+          },
+          "max_search_lim_hit": 0,
+          "backstop_stops": 0,
+          "errors": 0,
+          "avg_tool_calls": 1.7,
+          "avg_input_tokens": 2938.0,
+          "avg_output_tokens": 408.7,
+          "avg_cache_read_tokens": 0.0,
+          "avg_latency_s": 8.4
+        },
+        "post2026_single_sim": {
+          "n": 4,
+          "accuracy": 0.5,
+          "verdicts": {
+            "correct": 2,
+            "incorrect": 2,
+            "judge_error": 0
+          },
+          "max_search_lim_hit": 0,
+          "backstop_stops": 0,
+          "errors": 0,
+          "avg_tool_calls": 1.8,
+          "avg_input_tokens": 2496.2,
+          "avg_output_tokens": 380.0,
+          "avg_cache_read_tokens": 0.0,
+          "avg_latency_s": 8.5
+        }
+      }
+    }
+  },
+  "named_metrics": {
+    "e2e_acc": 0.727,
+    "rq1_recall": 0.818,
+    "rq2_sim_acc": 0.778,
+    "memory_conflict_acc": 1.0,
+    "multi_hop_acc": 0.6,
+    "max_search_lim_hit": 0,
+    "avg_tool_calls": 2.7
+  }
+}
