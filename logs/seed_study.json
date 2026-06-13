@@ -1,0 +1,19 @@
+{
+  "note": "v1 vs v3 multi-seed study on suite_hash 804b73ef (max_uses=4, --no-tracker). Run to see past n=11 single-run noise. v3 seed 3 not run (study stopped early once the verdict was clear).",
+  "v1": [
+    {"seed": 0, "e2e": 0.909, "post2026_031": "incorrect"},
+    {"seed": 1, "e2e": 0.909, "post2026_031": "incorrect"},
+    {"seed": 2, "e2e": 0.818, "post2026_031": "incorrect"},
+    {"seed": 3, "e2e": 0.909, "post2026_031": "incorrect"}
+  ],
+  "v3": [
+    {"seed": 0, "e2e": 0.909, "post2026_031": "incorrect"},
+    {"seed": 1, "e2e": 0.909, "post2026_031": "incorrect"},
+    {"seed": 2, "e2e": 0.909, "post2026_031": "incorrect"}
+  ],
+  "summary": {
+    "v1_mean_e2e": 0.886, "v3_mean_e2e": 0.909,
+    "post2026_031_solved": {"v1": "0/4", "v3": "0/3"},
+    "verdict": "indistinguishable within n=11 noise; 031 is retrieval-channel-limited for both. v3 adopted as current (defensible angle-change steer, not worse than v1)."
+  }
+}

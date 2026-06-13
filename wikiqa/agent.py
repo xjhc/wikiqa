@@ -54,8 +54,16 @@ you acknowledge uncertainty rather than guessing.
 #    bottleneck at this eval's resolution — the e2e gain came from the eval
 #    reroute. Kept v1 (prefer shorter at equal perf; v1 keeps the principled
 #    evidence-over-memory/abstention guidance). v0/v2 text in git history.
-PROMPT_ID = 1
-SEARCH_SECTION_VERSION = "wikipedia-search-v1"
+# 3  wikipedia-search-v3: v1 + ONE targeted steer (isolated) — on a miss, change
+#    the angle (sub-event / other entity / new keywords) instead of rewording.
+#    Aimed at the snippet-channel limitation: a fact absent under one phrasing
+#    can surface under another (v2@10 showed post2026_031 is reachable that way).
+#    A 4/3-seed v1-vs-v3 study (logs/seed_study.json) found them indistinguishable
+#    (mean e2e 0.886 vs 0.909; post2026_031 unsolved by both — retrieval-channel-
+#    limited, not promptable here). ADOPTED as current: not worse than v1, and a
+#    cheap, defensible, generalizable hedge against the snippet limitation.
+PROMPT_ID = 3
+SEARCH_SECTION_VERSION = "wikipedia-search-v3"
 SEARCH_SECTION = """\
 <wikipedia_search>
 You have a search_wikipedia tool that returns Wikipedia article titles with \
@@ -64,8 +72,10 @@ source of truth in this conversation.
 
 - Before answering a factual question, search. Never answer from memory, \
 even when confident: your knowledge may be wrong or outdated.
-- You have a limited number of searches per question. Make each query count, \
-and refine your query when a search misses.
+- You have a limited number of searches per question. Make each query count. \
+When a search misses, change the angle — search the specific sub-event, the \
+other entity involved, or different keywords — rather than rewording the same \
+query.
 - If search results contradict what you remember, report what the results say.
 - When you answer: lead with a short, direct answer to the question, then \
 support it with verbatim quotes from the search results, naming each article \

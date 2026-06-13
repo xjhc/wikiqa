@@ -69,6 +69,11 @@ def main() -> None:
         "--max-uses", type=int, default=4, help="search calls allowed per question"
     )
     p.add_argument("--out", default=f"logs/run_{run_id:03d}.jsonl")
+    p.add_argument(
+        "--no-tracker",
+        action="store_true",
+        help="don't append a row to the tracker (for ablations / seed studies)",
+    )
     p.add_argument("--ask", default=None, help="ask a single question and exit")
     p.add_argument(
         "--closed-book",
@@ -138,6 +143,10 @@ def main() -> None:
     print(json.dumps(result, indent=2))
     print(f"\nPer-question records written to {args.out}")
     print(f"Summary + run metadata written to {out_path.with_suffix('.summary.json')}")
+
+    if args.no_tracker:
+        print("(--no-tracker: skipping tracker append)")
+        return
 
     meta = result.get("meta", {})
     append_tracker(
